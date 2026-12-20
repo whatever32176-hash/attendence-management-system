@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="780" fill="#F6F7F9"/>
+  <rect x="24" y="24" width="1152" height="732" rx="10" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="1.5"/>
+
+  <text x="56" y="68" font-size="24" font-weight="700" fill="#0F172A">RollCall — System Workflow Flowchart</text>
+  <text x="56" y="92" font-size="13" fill="#64748B">End-to-end authentication, role routing, attendance roll call, leave auto-excuse sync, and reporting</text>
+  <line x1="56" y1="112" x2="1144" y2="112" stroke="#E4E7EC" stroke-width="1"/>
+
+  <!-- Start Node -->
+  <rect x="520" y="136" width="160" height="44" rx="22" fill="#0F172A"/>
+  <text x="600" y="163" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Start / Login Page</text>
+
+  <line x1="600" y1="180" x2="600" y2="210" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Enter Credentials -->
+  <rect x="490" y="212" width="220" height="46" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="600" y="240" font-size="13" fill="#0F172A" text-anchor="middle">Submit Email &amp; Password</text>
+
+  <line x1="600" y1="258" x2="600" y2="288" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Decision: Valid? -->
+  <polygon points="600,290 698,334 600,378 502,334" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="600" y="331" font-size="12" font-weight="600" fill="#1D4ED8" text-anchor="middle">Hash Verified?</text>
+  <text x="600" y="346" font-size="10.5" fill="#475569" text-anchor="middle">(scrypt / bcrypt)</text>
+
+  <!-- No branch -->
+  <path d="M 502 334 L 350 334 L 350 235 L 488 235" fill="none" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="302" y="274" width="96" height="22" rx="4" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="350" y="289" font-size="11" font-weight="600" fill="#B91C1C" text-anchor="middle">No · Show Error</text>
+
+  <!-- Yes branch -->
+  <line x1="600" y1="378" x2="600" y2="412" stroke="#15803D" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="614" y="399" font-size="11" font-weight="600" fill="#15803D">Yes · Create Session</text>
+
+  <!-- Horizontal Role Split -->
+  <line x1="220" y1="414" x2="980" y2="414" stroke="#1D4ED8" stroke-width="1.8"/>
+  <line x1="220" y1="414" x2="220" y2="444" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="600" y1="414" x2="600" y2="444" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="980" y1="414" x2="980" y2="444" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+  <!-- Admin Lane -->
+  <g transform="translate(80, 446)">
+    <rect width="280" height="40" rx="6" fill="#0F172A"/>
+    <text x="140" y="25" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Admin (sanjay@gmail.com)</text>
+    <line x1="140" y1="40" x2="140" y2="62" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+    <rect y="64" width="280" height="48" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+    <text x="140" y="84" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle">Manage Users &amp; Courses</text>
+    <text x="140" y="101" font-size="11" fill="#64748B" text-anchor="middle">CRUD · Reset Password · Enroll</text>
+    <line x1="140" y1="112" x2="140" y2="132" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+    <rect y="134" width="280" height="48" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+    <text x="140" y="154" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle">Campus Reports &amp; Exports</text>
+    <text x="140" y="171" font-size="11" fill="#64748B" text-anchor="middle">Shortages &lt;75% · CSV · Oracle ZIP</text>
+  </g>
+
+  <!-- Teacher Lane -->
+  <g transform="translate(460, 446)">
+    <rect width="280" height="40" rx="6" fill="#1D4ED8"/>
+    <text x="140" y="25" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Teacher (prachi@gmail.com)</text>
+    <line x1="140" y1="40" x2="140" y2="62" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+    <rect y="64" width="280" height="48" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+    <text x="140" y="84" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle">Take / Update Daily Roll Call</text>
+    <text x="140" y="101" font-size="11" fill="#64748B" text-anchor="middle">Present · Absent · Late · Excused</text>
+    <line x1="140" y1="112" x2="140" y2="132" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+    <rect y="134" width="280" height="48" rx="6" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1.3"/>
+    <text x="140" y="154" font-size="12" font-weight="600" fill="#15803D" text-anchor="middle">Approve / Reject Leaves</text>
+    <text x="140" y="171" font-size="11" fill="#166534" text-anchor="middle">Approved -> Auto-marks EXCUSED</text>
+  </g>
+
+  <!-- Student Lane -->
+  <g transform="translate(840, 446)">
+    <rect width="280" height="40" rx="6" fill="#15803D"/>
+    <text x="140" y="25" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Student (aysuh@gmail.com)</text>
+    <line x1="140" y1="40" x2="140" y2="62" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+    <rect y="64" width="280" height="48" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+    <text x="140" y="84" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle">View Attendance &amp; Calendar</text>
+    <text x="140" y="101" font-size="11" fill="#64748B" text-anchor="middle">Monthly Grid · Rate · 75% Alerts</text>
+    <line x1="140" y1="112" x2="140" y2="132" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+    <rect y="134" width="280" height="48" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+    <text x="140" y="154" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle">Submit Leave Requests</text>
+    <text x="140" y="171" font-size="11" fill="#64748B" text-anchor="middle">Select Course, Dates &amp; Reason</text>
+  </g>
+
+  <!-- Merge to Database & Logout -->
+  <line x1="220" y1="628" x2="220" y2="654" stroke="#475569" stroke-width="1.6"/>
+  <line x1="600" y1="628" x2="600" y2="654" stroke="#475569" stroke-width="1.6"/>
+  <line x1="980" y1="628" x2="980" y2="654" stroke="#475569" stroke-width="1.6"/>
+  <line x1="220" y1="654" x2="980" y2="654" stroke="#475569" stroke-width="1.6"/>
+  <line x1="600" y1="654" x2="600" y2="674" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Database Cylinder Box -->
+  <rect x="380" y="676" width="440" height="46" rx="6" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="600" y="696" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="middle">Persist to Oracle Database (MERGE INTO / Parameterized OCI8)</text>
+  <text x="600" y="713" font-size="11" fill="#64748B" text-anchor="middle">Change Password · Export CSV · Sign Out Ends Session</text>
+</svg>

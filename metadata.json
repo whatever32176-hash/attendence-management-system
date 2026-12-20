@@ -1,0 +1,6 @@
+{
+  "name": "RollCall — Attendance Management System",
+  "description": "Role-based Attendance Management System for admins, teachers, and students, with an included downloadable HTML, JS, PHP, and Oracle Database localhost project for VS Code.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

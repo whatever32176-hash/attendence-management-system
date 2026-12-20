@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <!-- Canvas -->
+  <rect width="1200" height="680" fill="#F6F7F9"/>
+  <rect x="24" y="24" width="1152" height="632" rx="10" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="56" y="68" font-size="24" font-weight="700" fill="#0F172A">RollCall — Project Development Gantt Chart</text>
+  <text x="56" y="92" font-size="13" fill="#64748B">10-Week Implementation Timeline (Requirements, Oracle SQL, PHP APIs, Frontend UI, Testing &amp; Deployment)</text>
+  <line x1="56" y1="112" x2="1144" y2="112" stroke="#E4E7EC" stroke-width="1"/>
+
+  <!-- Grid Columns (Left labels: x=56..390, Timeline: x=400..1120 = 720px => 72px per week) -->
+  <g font-size="12" font-weight="600" fill="#475569">
+    <text x="56" y="142">Phase / Task</text>
+    <text x="320" y="142">Duration</text>
+    <text x="436" y="142" text-anchor="middle">Wk 1</text>
+    <text x="508" y="142" text-anchor="middle">Wk 2</text>
+    <text x="580" y="142" text-anchor="middle">Wk 3</text>
+    <text x="652" y="142" text-anchor="middle">Wk 4</text>
+    <text x="724" y="142" text-anchor="middle">Wk 5</text>
+    <text x="796" y="142" text-anchor="middle">Wk 6</text>
+    <text x="868" y="142" text-anchor="middle">Wk 7</text>
+    <text x="940" y="142" text-anchor="middle">Wk 8</text>
+    <text x="1012" y="142" text-anchor="middle">Wk 9</text>
+    <text x="1084" y="142" text-anchor="middle">Wk 10</text>
+  </g>
+  <line x1="56" y1="154" x2="1120" y2="154" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Vertical week gridlines -->
+  <g stroke="#E4E7EC" stroke-width="1">
+    <line x1="400" y1="154" x2="400" y2="574"/>
+    <line x1="472" y1="154" x2="472" y2="574"/>
+    <line x1="544" y1="154" x2="544" y2="574"/>
+    <line x1="616" y1="154" x2="616" y2="574"/>
+    <line x1="688" y1="154" x2="688" y2="574"/>
+    <line x1="760" y1="154" x2="760" y2="574"/>
+    <line x1="832" y1="154" x2="832" y2="574"/>
+    <line x1="904" y1="154" x2="904" y2="574"/>
+    <line x1="976" y1="154" x2="976" y2="574"/>
+    <line x1="1048" y1="154" x2="1048" y2="574"/>
+    <line x1="1120" y1="154" x2="1120" y2="574"/>
+  </g>
+
+  <!-- Row background stripes -->
+  <g fill="#F8FAFC">
+    <rect x="56" y="194" width="1064" height="38"/>
+    <rect x="56" y="270" width="1064" height="38"/>
+    <rect x="56" y="346" width="1064" height="38"/>
+    <rect x="56" y="422" width="1064" height="38"/>
+    <rect x="56" y="498" width="1064" height="38"/>
+  </g>
+
+  <!-- Task Rows (11 rows, 38px each starting y=156) -->
+  <g font-size="12.5" fill="#0F172A">
+    <!-- Row 1 -->
+    <text x="56" y="180" font-weight="600">1. Requirements &amp; Role Scope</text>
+    <text x="320" y="180" fill="#64748B" font-family="ui-monospace, monospace">Wk 1</text>
+    <rect x="402" y="164" width="68" height="22" rx="4" fill="#0F172A"/>
+    <text x="436" y="179" font-size="10.5" fill="#FFFFFF" text-anchor="middle">100%</text>
+
+    <!-- Row 2 -->
+    <text x="56" y="218" font-weight="600">2. ER, Class &amp; Flow Diagrams</text>
+    <text x="320" y="218" fill="#64748B" font-family="ui-monospace, monospace">Wk 1–2</text>
+    <rect x="438" y="202" width="104" height="22" rx="4" fill="#0F172A"/>
+    <text x="490" y="217" font-size="10.5" fill="#FFFFFF" text-anchor="middle">100%</text>
+
+    <!-- Row 3 -->
+    <text x="56" y="256" font-weight="600">3. Oracle Schema &amp; Seed Scripts</text>
+    <text x="320" y="256" fill="#64748B" font-family="ui-monospace, monospace">Wk 2–3</text>
+    <rect x="474" y="240" width="140" height="22" rx="4" fill="#1D4ED8"/>
+    <text x="544" y="255" font-size="10.5" fill="#FFFFFF" text-anchor="middle">schema.sql · seed.sql</text>
+
+    <!-- Row 4 -->
+    <text x="56" y="294" font-weight="600">4. Auth &amp; Role Guard API (bcrypt)</text>
+    <text x="320" y="294" fill="#64748B" font-family="ui-monospace, monospace">Wk 3–4</text>
+    <rect x="546" y="278" width="140" height="22" rx="4" fill="#1D4ED8"/>
+    <text x="616" y="293" font-size="10.5" fill="#FFFFFF" text-anchor="middle">login / me / password</text>
+
+    <!-- Row 5 -->
+    <text x="56" y="332" font-weight="600">5. Courses, Users &amp; Enrollment API</text>
+    <text x="320" y="332" fill="#64748B" font-family="ui-monospace, monospace">Wk 4–5</text>
+    <rect x="618" y="316" width="140" height="22" rx="4" fill="#1D4ED8"/>
+    <text x="688" y="331" font-size="10.5" fill="#FFFFFF" text-anchor="middle">CRUD + Enroll</text>
+
+    <!-- Row 6 -->
+    <text x="56" y="370" font-weight="600">6. Attendance MERGE &amp; Auto-Leave</text>
+    <text x="320" y="370" fill="#64748B" font-family="ui-monospace, monospace">Wk 5–6</text>
+    <rect x="690" y="354" width="140" height="22" rx="4" fill="#15803D"/>
+    <text x="760" y="369" font-size="10.5" fill="#FFFFFF" text-anchor="middle">Roll Call + EXCUSED</text>
+
+    <!-- Row 7 -->
+    <text x="56" y="408" font-weight="600">7. Role Dashboards &amp; Charts UI</text>
+    <text x="320" y="408" fill="#64748B" font-family="ui-monospace, monospace">Wk 6–7</text>
+    <rect x="762" y="392" width="140" height="22" rx="4" fill="#15803D"/>
+    <text x="832" y="407" font-size="10.5" fill="#FFFFFF" text-anchor="middle">Admin/Teacher/Student</text>
+
+    <!-- Row 8 -->
+    <text x="56" y="446" font-weight="600">8. Calendar View, Ranges &amp; CSV</text>
+    <text x="320" y="446" fill="#64748B" font-family="ui-monospace, monospace">Wk 7–8</text>
+    <rect x="834" y="430" width="140" height="22" rx="4" fill="#15803D"/>
+    <text x="904" y="445" font-size="10.5" fill="#FFFFFF" text-anchor="middle">Reports &amp; Export</text>
+
+    <!-- Row 9 -->
+    <text x="56" y="484" font-weight="600">9. PHP + Oracle Localhost Kit</text>
+    <text x="320" y="484" fill="#64748B" font-family="ui-monospace, monospace">Wk 8–9</text>
+    <rect x="906" y="468" width="140" height="22" rx="4" fill="#B45309"/>
+    <text x="976" y="483" font-size="10.5" fill="#FFFFFF" text-anchor="middle">VS Code + OCI8</text>
+
+    <!-- Row 10 -->
+    <text x="56" y="522" font-weight="600">10. QA, Security &amp; Role Testing</text>
+    <text x="320" y="522" fill="#64748B" font-family="ui-monospace, monospace">Wk 9–10</text>
+    <rect x="978" y="506" width="106" height="22" rx="4" fill="#B45309"/>
+    <text x="1031" y="521" font-size="10.5" fill="#FFFFFF" text-anchor="middle">RBAC + SQLi</text>
+
+    <!-- Row 11 -->
+    <text x="56" y="560" font-weight="600">11. Documentation &amp; Submission</text>
+    <text x="320" y="560" fill="#64748B" font-family="ui-monospace, monospace">Wk 10</text>
+    <rect x="1050" y="544" width="68" height="22" rx="4" fill="#0F172A"/>
+    <text x="1084" y="559" font-size="10.5" fill="#FFFFFF" text-anchor="middle">Final</text>
+  </g>
+
+  <!-- Milestones diamond marker -->
+  <polygon points="1116,584 1124,592 1116,600 1108,592" fill="#B91C1C"/>
+  <text x="1100" y="596" font-size="11" font-weight="600" fill="#B91C1C" text-anchor="end">Final Release Milestone</text>
+
+  <!-- Legend -->
+  <g transform="translate(56, 610)" font-size="12" fill="#475569">
+    <rect x="0" y="-10" width="14" height="12" rx="2" fill="#0F172A"/>
+    <text x="20" y="0">Planning &amp; Design</text>
+    <rect x="150" y="-10" width="14" height="12" rx="2" fill="#1D4ED8"/>
+    <text x="170" y="0">Oracle DB &amp; Backend API</text>
+    <rect x="340" y="-10" width="14" height="12" rx="2" fill="#15803D"/>
+    <text x="360" y="0">Core Modules &amp; Frontend UI</text>
+    <rect x="550" y="-10" width="14" height="12" rx="2" fill="#B45309"/>
+    <text x="570" y="0">Packaging &amp; Verification</text>
+  </g>
+</svg>
