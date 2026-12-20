@@ -1376,11 +1376,34 @@ async function renderUsers(root) {
     const tr = el('tr');
     tr.append(el('td', '', u.name), el('td', '', u.email), el('td', '', u.role.toUpperCase()), el('td', '', u.roll_number || '-'));
     const td = el('td', 'row-actions');
+    const editBtn = el('button', 'btn-secondary', 'Edit');
+    editBtn.onclick = async () => {
+      const nextName = prompt('Update full name for ' + u.email + ':', u.name);
+      if (nextName === null) return;
+      const nextPwd = prompt('New password (leave blank to keep current):', '');
+      const payload = { id: Number(u.id), name: nextName.trim() };
+      if (nextPwd && nextPwd.trim().length >= 4) payload.password = nextPwd.trim();
+      try {
+        await api('/api/users', { method: 'PATCH', body: JSON.stringify(payload) });
+        renderUsers(root);
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+    td.appendChild(editBtn);
     if (String(u.id) !== String(currentUser.id)) {
       const del = el('button', 'btn-danger', 'Delete');
-      del.onclick = async () => { await api('/api/users?id=' + u.id, { method: 'DELETE' }); renderUsers(root); };
+      del.onclick = async () => {
+        if (!confirm('Delete ' + u.name + '?')) return;
+        try {
+          await api('/api/users?id=' + u.id, { method: 'DELETE' });
+          renderUsers(root);
+        } catch (err) {
+          alert(err.message);
+        }
+      };
       td.appendChild(del);
-    } else { td.textContent = 'Current'; }
+    } else { td.appendChild(el('span', 'muted', 'Current')); }
     tr.appendChild(td);
     tbody.appendChild(tr);
   });

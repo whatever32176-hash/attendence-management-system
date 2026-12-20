@@ -134,7 +134,10 @@ export function LoginView({ onSuccess }: LoginViewProps) {
                 required
                 autoComplete="email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (error) setError('');
+                }}
                 placeholder="sanjay@gmail.com"
                 className="w-full h-11 px-3.5 text-sm bg-white text-[#0F172A] border border-[#D0D5DD] rounded-md outline-none transition-colors focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15"
               />
@@ -151,7 +154,10 @@ export function LoginView({ onSuccess }: LoginViewProps) {
                   required
                   autoComplete="current-password"
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    if (error) setError('');
+                  }}
                   placeholder="Enter your password"
                   className="w-full h-11 pl-3.5 pr-11 text-sm bg-white text-[#0F172A] border border-[#D0D5DD] rounded-md outline-none transition-colors focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15"
                 />

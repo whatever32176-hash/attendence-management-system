@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { Plus, Trash2, Pencil } from 'lucide-react';
 import { apiRequest } from '../lib/api';
+import { ConfirmDialog } from './ConfirmDialog';
 import type { User, UserRole } from '../types';
 
 interface UsersViewProps {
@@ -37,6 +38,8 @@ export function UsersView({ currentUser, onNotify }: UsersViewProps) {
   const [editRoll, setEditRoll] = useState('');
   const [editSem, setEditSem] = useState('');
   const [editPassword, setEditPassword] = useState('');
+  const [pendingDelete, setPendingDelete] = useState<User | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const loadUsers = useCallback(async () => {
     setLoading(true);
@@ -126,14 +129,20 @@ export function UsersView({ currentUser, onNotify }: UsersViewProps) {
     }
   };
 
-  const handleDelete = async (u: User) => {
+  const confirmDelete = async () => {
+    if (!pendingDelete) return;
+    setDeleting(true);
     setError('');
     try {
-      await apiRequest(`/api/users/${encodeURIComponent(u.id)}`, { method: 'DELETE' });
-      onNotify(`Removed ${u.name}.`);
+      await apiRequest(`/api/users/${encodeURIComponent(pendingDelete.id)}`, { method: 'DELETE' });
+      onNotify(`Removed ${pendingDelete.name}.`);
+      setPendingDelete(null);
       await loadUsers();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not delete user.');
+      setPendingDelete(null);
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -321,7 +330,7 @@ export function UsersView({ currentUser, onNotify }: UsersViewProps) {
                         ) : (
                           <button
                             type="button"
-                            onClick={() => handleDelete(u)}
+                            onClick={() => setPendingDelete(u)}
                             aria-label={`Remove ${u.name}`}
                             className="p-1.5 text-[#64748B] hover:text-[#B91C1C] transition-colors"
                           >
@@ -337,6 +346,21 @@ export function UsersView({ currentUser, onNotify }: UsersViewProps) {
           </div>
         )}
       </div>
+
+      <ConfirmDialog
+        open={pendingDelete !== null}
+        title="Remove user account"
+        description={
+          pendingDelete
+            ? `Remove ${pendingDelete.name} (${pendingDelete.email})? This also clears their course enrollments, attendance entries, and leave requests.`
+            : ''
+        }
+        confirmLabel="Remove account"
+        destructive
+        busy={deleting}
+        onConfirm={confirmDelete}
+        onCancel={() => setPendingDelete(null)}
+      />
     </div>
   );
 }

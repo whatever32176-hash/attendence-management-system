@@ -383,15 +383,15 @@ export default function App() {
               >
                 Take attendance
               </button>
-            ) : (
+            ) : activeTab !== 'oracle-kit' && user.role === 'student' ? (
               <button
                 type="button"
-                onClick={() => selectTab(activeTab === 'oracle-kit' ? 'overview' : 'oracle-kit')}
-                className="h-9 px-4 text-xs font-medium text-[#0F172A] bg-white border border-[#D0D5DD] hover:bg-[#F8FAFC] rounded-md transition-colors whitespace-nowrap shrink-0"
+                onClick={() => selectTab('leaves')}
+                className="h-9 px-4 text-xs font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-md transition-colors whitespace-nowrap shrink-0"
               >
-                {activeTab === 'oracle-kit' ? 'Back to overview' : 'Oracle & PHP kit'}
+                Request leave
               </button>
-            )}
+            ) : null}
           </div>
         </header>
 

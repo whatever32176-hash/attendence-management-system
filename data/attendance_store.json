@@ -1,0 +1,4571 @@
+{
+  "users": [
+    {
+      "id": "u-admin-1",
+      "name": "Sanjay Verma",
+      "email": "sanjay@gmail.com",
+      "passwordSalt": "fcfd68cd21e949b769ed8432353e108a",
+      "passwordHash": "9c9c033b06de220426f961f9680201e5b77817fa0de5442601f85f0b8849625d7754db263b5fb85b4f00f5f4712163d092bc2f248b5fb6d2f07948f40523ae38",
+      "role": "admin",
+      "department": "Administration",
+      "createdAt": "2026-12-20T02:38:01.241Z"
+    },
+    {
+      "id": "u-tch-1",
+      "name": "Dr. Ananya Nair",
+      "email": "ananya@campus.edu",
+      "passwordSalt": "58be7c6e82b740663a606c0fc4b70068",
+      "passwordHash": "b77a433159339f5b26375e938d6ca3a0ece7094dd04c65dca1f173199d2a6aa1c9467780eee817b3d0d73e49d072f7b9a993475b8622897ef3ffa35b70e6866f",
+      "role": "teacher",
+      "department": "Computer Science",
+      "createdAt": "2026-12-20T02:38:01.241Z"
+    },
+    {
+      "id": "u-tch-2",
+      "name": "Prof. Vikram Rao",
+      "email": "vikram@campus.edu",
+      "passwordSalt": "a0eb8e2bbb5166217ca3f1c182057bc9",
+      "passwordHash": "e86e87fd9a62aeb040184bfeef751d214f9313b9edb715c1f163e5090e211f66f00d350f33383e3299605df917fb5a1852698e42b8da241ccea4ef7793f60238",
+      "role": "teacher",
+      "department": "Information Systems",
+      "createdAt": "2026-12-20T02:38:01.241Z"
+    },
+    {
+      "id": "u-stu-1",
+      "name": "Ayush Sharma",
+      "email": "aysuh@gmail.com",
+      "passwordSalt": "5bea57dfbb939bcbf9a8b305591c0c39",
+      "passwordHash": "699413707b2a5b18b92c075317ec7346748b679a13140d7418922b2f9a41634b5d3cce2ca50efeaf9c7e230a20b0a8d9762b2815d3aebde578f65cdd6c48fd71",
+      "role": "student",
+      "department": "Computer Science",
+      "rollNumber": "CS2026-001",
+      "semester": "Semester 4",
+      "createdAt": "2026-12-20T02:38:01.241Z"
+    },
+    {
+      "id": "u-stu-2",
+      "name": "Priya Patel",
+      "email": "priya.patel@campus.edu",
+      "passwordSalt": "84c85ff4cea1dd75fe4004c0a8c477e1",
+      "passwordHash": "7fbd5dfd7913f31a40372a5f36650c260466b87a08d6bfd632f6f003b7e8d548e80576e0a0c01b141e990732a16a2bdd4d6d6f83ef1ce4b67384190db2e8ab54",
+      "role": "student",
+      "department": "Computer Science",
+      "rollNumber": "CS2026-002",
+      "semester": "Semester 4",
+      "createdAt": "2026-12-20T02:38:01.241Z"
+    },
+    {
+      "id": "u-stu-3",
+      "name": "Rohan Mehta",
+      "email": "rohan.mehta@campus.edu",
+      "passwordSalt": "af206a931bc81130911aae37f2190170",
+      "passwordHash": "cb58da5a6c2ebb57c82696318f2b47facca8bb3193ce78221f8c9aff2cf6c0814072d7fe172c09994c5b300b6bd868430e5ef49c528f89906e4edeecf5f771d1",
+      "role": "student",
+      "department": "Computer Science",
+      "rollNumber": "CS2026-003",
+      "semester": "Semester 4",
+      "createdAt": "2026-12-20T02:38:01.241Z"
+    },
+    {
+      "id": "u-stu-4",
+      "name": "Sneha Kulkarni",
+      "email": "sneha.k@campus.edu",
+      "passwordSalt": "8d0f7d81c7048776def2e6b82591e936",
+      "passwordHash": "b356c3be36a88bf8e8dede39cf987798821b4c6fd300073b21de70a6a9edd68fa05f8b0816c5774a58a440a1a92be82a0be08029ee19cc1b96801186f4fd2266",
+      "role": "student",
+      "department": "Computer Science",
+      "rollNumber": "CS2026-004",
+      "semester": "Semester 4",
+      "createdAt": "2026-12-20T02:38:01.241Z"
+    },
+    {
+      "id": "u-stu-5",
+      "name": "Kabir Joshi",
+      "email": "kabir.joshi@campus.edu",
+      "passwordSalt": "46bcc9a4367f452045353df98aa56b0b",
+      "passwordHash": "0cb9a200536d85839b5a1720394cd4db4d43ff16290192ff2b7e653b05a5c99a9b66b1225c58fd4ee71e4294cac5548f434e50d6c36eb235b242df4fb43af699",
+      "role": "student",
+      "department": "Computer Science",
+      "rollNumber": "CS2026-005",
+      "semester": "Semester 4",
+      "createdAt": "2026-12-20T02:38:01.241Z"
+    },
+    {
+      "id": "u-stu-6",
+      "name": "Meera Iyer",
+      "email": "meera.iyer@campus.edu",
+      "passwordSalt": "6d8369efb8690657c2acc79691a59e3b",
+      "passwordHash": "af7cf6991c6699a61b3159a105cfc67804ccb868ba533fddfbd20a996f030386b445efe3a647950ea134630d41e04f8d5d6299184390c57ded021440b83cfafe",
+      "role": "student",
+      "department": "Information Systems",
+      "rollNumber": "CS2026-006",
+      "semester": "Semester 4",
+      "createdAt": "2026-12-20T02:38:01.241Z"
+    },
+    {
+      "id": "u-stu-7",
+      "name": "Arjun Deshmukh",
+      "email": "arjun.d@campus.edu",
+      "passwordSalt": "6082c49b4bdb39dd35e1d44f92427d30",
+      "passwordHash": "9a50b3367674a1bb5b511a61abe546fd35f81ccc4fb1dc2dc9662fb3b639abe1134f2cd38ed0fd38f9edf84939178af43720069f4fcac0872c23e2f9ae187162",
+      "role": "student",
+      "department": "Information Systems",
+      "rollNumber": "CS2026-007",
+      "semester": "Semester 4",
+      "createdAt": "2026-12-20T02:38:01.241Z"
+    },
+    {
+      "id": "u-stu-8",
+      "name": "Diya Menon",
+      "email": "diya.menon@campus.edu",
+      "passwordSalt": "5702526ec4eab916c7d28e5af0a9f2bb",
+      "passwordHash": "a3617e9723f8b1d12e45d10d978b2917175f3c637919e58b881c9225e83520ec2e3554284f0c929365139ef040558fcc4bb91657ba523a24a60897c0f775e367",
+      "role": "student",
+      "department": "Computer Science",
+      "rollNumber": "CS2026-008",
+      "semester": "Semester 4",
+      "createdAt": "2026-12-20T02:38:01.241Z"
+    },
+    {
+      "id": "u-stu-9",
+      "name": "Nikhil Gupta",
+      "email": "nikhil.g@campus.edu",
+      "passwordSalt": "4d7b76d1f914e5050626f8205391d065",
+      "passwordHash": "abd4db5b8bf02a5aff60006aa2a20002aabf9e4fdc1d882b99680f6ba8c315ef29ea787f99b32cb4fd6fdd430889a09de089129c265a58e2d1c5651be8556c29",
+      "role": "student",
+      "department": "Information Systems",
+      "rollNumber": "CS2026-009",
+      "semester": "Semester 4",
+      "createdAt": "2026-12-20T02:38:01.241Z"
+    },
+    {
+      "id": "u-stu-10",
+      "name": "Tanvi Kapoor",
+      "email": "tanvi.k@campus.edu",
+      "passwordSalt": "b27855a4ad0371c2e7ad1c346020b87a",
+      "passwordHash": "cc4e549cc8c7964e5a6eee7284edf4b4d77fe7a26d97efe18046a60ea0c2ee989d9d6304403777509a3e07156fbb65283a5e8e3ad41a74635cd5a6628e115a55",
+      "role": "student",
+      "department": "Computer Science",
+      "rollNumber": "CS2026-010",
+      "semester": "Semester 4",
+      "createdAt": "2026-12-20T02:38:01.241Z"
+    },
+    {
+      "id": "u-tch-prachi",
+      "name": "Prof. Prachi",
+      "email": "prachi@gmail.com",
+      "passwordSalt": "9cfa054e439761efbf6becb30e629bb4",
+      "passwordHash": "d84dac5dde48da8cb648d1a683e4ea2a46b7adf5c9edb7a214664ae5b38930d38d0715d2be08ee7e3f3734bd6f80ac8bc9dc66dbd06c8a4528240c0aab8a4b8b",
+      "role": "teacher",
+      "department": "Computer Science",
+      "createdAt": "2026-12-20T02:46:37.118Z"
+    }
+  ],
+  "courses": [
+    {
+      "id": "c-cs301",
+      "code": "CS301",
+      "name": "Database Management Systems",
+      "department": "Computer Science",
+      "semester": "Semester 4",
+      "schedule": "Mon / Wed / Fri · 09:30",
+      "room": "Hall B-204",
+      "teacherId": "u-tch-prachi",
+      "studentIds": [
+        "u-stu-1",
+        "u-stu-2",
+        "u-stu-3",
+        "u-stu-4",
+        "u-stu-5",
+        "u-stu-6",
+        "u-stu-7",
+        "u-stu-8",
+        "u-stu-9",
+        "u-stu-10"
+      ]
+    },
+    {
+      "id": "c-cs304",
+      "code": "CS304",
+      "name": "Web Technologies & PHP",
+      "department": "Computer Science",
+      "semester": "Semester 4",
+      "schedule": "Tue / Thu · 11:00",
+      "room": "Lab C-102",
+      "teacherId": "u-tch-prachi",
+      "studentIds": [
+        "u-stu-1",
+        "u-stu-2",
+        "u-stu-3",
+        "u-stu-4",
+        "u-stu-5",
+        "u-stu-6",
+        "u-stu-7",
+        "u-stu-8",
+        "u-stu-9",
+        "u-stu-10"
+      ]
+    },
+    {
+      "id": "c-cs309",
+      "code": "CS309",
+      "name": "Operating Systems",
+      "department": "Information Systems",
+      "semester": "Semester 4",
+      "schedule": "Mon / Wed · 14:00",
+      "room": "Hall A-108",
+      "teacherId": "u-tch-2",
+      "studentIds": [
+        "u-stu-1",
+        "u-stu-2",
+        "u-stu-3",
+        "u-stu-4",
+        "u-stu-5",
+        "u-stu-6",
+        "u-stu-7",
+        "u-stu-8",
+        "u-stu-9",
+        "u-stu-10"
+      ]
+    }
+  ],
+  "attendance": [
+    {
+      "id": "att-c-cs301-u-stu-1-2026-12-01",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-1",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-2-2026-12-01",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-2",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-3-2026-12-01",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-3",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-4-2026-12-01",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-4",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-5-2026-12-01",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-5",
+      "date": "2026-12-01",
+      "status": "absent",
+      "remarks": "Unexcused absence",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-6-2026-12-01",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-6",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-7-2026-12-01",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-7",
+      "date": "2026-12-01",
+      "status": "late",
+      "remarks": "Transit delay",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-8-2026-12-01",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-8",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-9-2026-12-01",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-9",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-10-2026-12-01",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-10",
+      "date": "2026-12-01",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-1-2026-12-01",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-1",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-2-2026-12-01",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-2",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-3-2026-12-01",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-3",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-4-2026-12-01",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-4",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-5-2026-12-01",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-5",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-6-2026-12-01",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-6",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-7-2026-12-01",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-7",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-8-2026-12-01",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-8",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-9-2026-12-01",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-9",
+      "date": "2026-12-01",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-10-2026-12-01",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-10",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-1-2026-12-01",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-1",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-2-2026-12-01",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-2",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-3-2026-12-01",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-3",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-4-2026-12-01",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-4",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-5-2026-12-01",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-5",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-6-2026-12-01",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-6",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-7-2026-12-01",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-7",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-8-2026-12-01",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-8",
+      "date": "2026-12-01",
+      "status": "late",
+      "remarks": "Transit delay",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-9-2026-12-01",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-9",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-10-2026-12-01",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-10",
+      "date": "2026-12-01",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-01T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-1-2026-12-02",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-1",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-2-2026-12-02",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-2",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-3-2026-12-02",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-3",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-4-2026-12-02",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-4",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-5-2026-12-02",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-5",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-6-2026-12-02",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-6",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-7-2026-12-02",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-7",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-8-2026-12-02",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-8",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-9-2026-12-02",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-9",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-10-2026-12-02",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-10",
+      "date": "2026-12-02",
+      "status": "late",
+      "remarks": "Transit delay",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-1-2026-12-02",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-1",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-2-2026-12-02",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-2",
+      "date": "2026-12-02",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-3-2026-12-02",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-3",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-4-2026-12-02",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-4",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-5-2026-12-02",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-5",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-6-2026-12-02",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-6",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-7-2026-12-02",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-7",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-8-2026-12-02",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-8",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-9-2026-12-02",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-9",
+      "date": "2026-12-02",
+      "status": "absent",
+      "remarks": "Missed lab session",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-10-2026-12-02",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-10",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-1-2026-12-02",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-1",
+      "date": "2026-12-02",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-2-2026-12-02",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-2",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-3-2026-12-02",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-3",
+      "date": "2026-12-02",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-4-2026-12-02",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-4",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-5-2026-12-02",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-5",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-6-2026-12-02",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-6",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-7-2026-12-02",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-7",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-8-2026-12-02",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-8",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-9-2026-12-02",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-9",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-10-2026-12-02",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-10",
+      "date": "2026-12-02",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-02T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-1-2026-12-03",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-1",
+      "date": "2026-12-03",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-2-2026-12-03",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-2",
+      "date": "2026-12-03",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-3-2026-12-03",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-3",
+      "date": "2026-12-03",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-4-2026-12-03",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-4",
+      "date": "2026-12-03",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-5-2026-12-03",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-5",
+      "date": "2026-12-03",
+      "status": "absent",
+      "remarks": "Unexcused absence",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-6-2026-12-03",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-6",
+      "date": "2026-12-03",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-7-2026-12-03",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-7",
+      "date": "2026-12-03",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-8-2026-12-03",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-8",
+      "date": "2026-12-03",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-9-2026-12-03",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-9",
+      "date": "2026-12-03",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-10-2026-12-03",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-10",
+      "date": "2026-12-03",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-1-2026-12-03",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-1",
+      "date": "2026-12-03",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-2-2026-12-03",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-2",
+      "date": "2026-12-03",
+      "status": "late",
+      "remarks": "Transit delay",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-3-2026-12-03",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-3",
+      "date": "2026-12-03",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-4-2026-12-03",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-4",
+      "date": "2026-12-03",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-5-2026-12-03",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-5",
+      "date": "2026-12-03",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-6-2026-12-03",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-6",
+      "date": "2026-12-03",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-7-2026-12-03",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-7",
+      "date": "2026-12-03",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-8-2026-12-03",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-8",
+      "date": "2026-12-03",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-9-2026-12-03",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-9",
+      "date": "2026-12-03",
+      "status": "absent",
+      "remarks": "Missed lab session",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-10-2026-12-03",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-10",
+      "date": "2026-12-03",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-1-2026-12-03",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-1",
+      "date": "2026-12-03",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-2-2026-12-03",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-2",
+      "date": "2026-12-03",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-3-2026-12-03",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-3",
+      "date": "2026-12-03",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-4-2026-12-03",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-4",
+      "date": "2026-12-03",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-5-2026-12-03",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-5",
+      "date": "2026-12-03",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-6-2026-12-03",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-6",
+      "date": "2026-12-03",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-7-2026-12-03",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-7",
+      "date": "2026-12-03",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-8-2026-12-03",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-8",
+      "date": "2026-12-03",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-9-2026-12-03",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-9",
+      "date": "2026-12-03",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-10-2026-12-03",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-10",
+      "date": "2026-12-03",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-03T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-1-2026-12-04",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-1",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-2-2026-12-04",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-2",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-3-2026-12-04",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-3",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-4-2026-12-04",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-4",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-5-2026-12-04",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-5",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-6-2026-12-04",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-6",
+      "date": "2026-12-04",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-7-2026-12-04",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-7",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-8-2026-12-04",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-8",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-9-2026-12-04",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-9",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-10-2026-12-04",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-10",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-1-2026-12-04",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-1",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-2-2026-12-04",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-2",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-3-2026-12-04",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-3",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-4-2026-12-04",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-4",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-5-2026-12-04",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-5",
+      "date": "2026-12-04",
+      "status": "late",
+      "remarks": "Transit delay",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-6-2026-12-04",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-6",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-7-2026-12-04",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-7",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-8-2026-12-04",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-8",
+      "date": "2026-12-04",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-9-2026-12-04",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-9",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-10-2026-12-04",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-10",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-1-2026-12-04",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-1",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-2-2026-12-04",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-2",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-3-2026-12-04",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-3",
+      "date": "2026-12-04",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-4-2026-12-04",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-4",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-5-2026-12-04",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-5",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-6-2026-12-04",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-6",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-7-2026-12-04",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-7",
+      "date": "2026-12-04",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-8-2026-12-04",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-8",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-9-2026-12-04",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-9",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-10-2026-12-04",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-10",
+      "date": "2026-12-04",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-1-2026-12-07",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-1",
+      "date": "2026-12-07",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-2-2026-12-07",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-2",
+      "date": "2026-12-07",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-3-2026-12-07",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-3",
+      "date": "2026-12-07",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-4-2026-12-07",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-4",
+      "date": "2026-12-07",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-5-2026-12-07",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-5",
+      "date": "2026-12-07",
+      "status": "absent",
+      "remarks": "Unexcused absence",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-6-2026-12-07",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-6",
+      "date": "2026-12-07",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-7-2026-12-07",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-7",
+      "date": "2026-12-07",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-8-2026-12-07",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-8",
+      "date": "2026-12-07",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-9-2026-12-07",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-9",
+      "date": "2026-12-07",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-10-2026-12-07",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-10",
+      "date": "2026-12-07",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-1-2026-12-07",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-1",
+      "date": "2026-12-07",
+      "status": "late",
+      "remarks": "Arrived 10 min late",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-2-2026-12-07",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-2",
+      "date": "2026-12-07",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-3-2026-12-07",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-3",
+      "date": "2026-12-07",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-4-2026-12-07",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-4",
+      "date": "2026-12-07",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-5-2026-12-07",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-5",
+      "date": "2026-12-07",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-6-2026-12-07",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-6",
+      "date": "2026-12-07",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-7-2026-12-07",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-7",
+      "date": "2026-12-07",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-8-2026-12-07",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-8",
+      "date": "2026-12-07",
+      "status": "late",
+      "remarks": "Transit delay",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-9-2026-12-07",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-9",
+      "date": "2026-12-07",
+      "status": "absent",
+      "remarks": "Missed lab session",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-10-2026-12-07",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-10",
+      "date": "2026-12-07",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-1-2026-12-07",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-1",
+      "date": "2026-12-07",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-2-2026-12-07",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-2",
+      "date": "2026-12-07",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-3-2026-12-07",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-3",
+      "date": "2026-12-07",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-4-2026-12-07",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-4",
+      "date": "2026-12-07",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-5-2026-12-07",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-5",
+      "date": "2026-12-07",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-6-2026-12-07",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-6",
+      "date": "2026-12-07",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-7-2026-12-07",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-7",
+      "date": "2026-12-07",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-8-2026-12-07",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-8",
+      "date": "2026-12-07",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-9-2026-12-07",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-9",
+      "date": "2026-12-07",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-10-2026-12-07",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-10",
+      "date": "2026-12-07",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-1-2026-12-08",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-1",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-2-2026-12-08",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-2",
+      "date": "2026-12-08",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-3-2026-12-08",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-3",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-4-2026-12-08",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-4",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-5-2026-12-08",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-5",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-6-2026-12-08",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-6",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-7-2026-12-08",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-7",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-8-2026-12-08",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-8",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-9-2026-12-08",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-9",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-10-2026-12-08",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-10",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-1-2026-12-08",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-1",
+      "date": "2026-12-08",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-2-2026-12-08",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-2",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-3-2026-12-08",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-3",
+      "date": "2026-12-08",
+      "status": "excused",
+      "remarks": "College symposium",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-4-2026-12-08",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-4",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-5-2026-12-08",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-5",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-6-2026-12-08",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-6",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-7-2026-12-08",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-7",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-8-2026-12-08",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-8",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-9-2026-12-08",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-9",
+      "date": "2026-12-08",
+      "status": "absent",
+      "remarks": "Missed lab session",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-10-2026-12-08",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-10",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-1-2026-12-08",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-1",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-2-2026-12-08",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-2",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-3-2026-12-08",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-3",
+      "date": "2026-12-08",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-4-2026-12-08",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-4",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-5-2026-12-08",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-5",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-6-2026-12-08",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-6",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-7-2026-12-08",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-7",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-8-2026-12-08",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-8",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-9-2026-12-08",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-9",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-10-2026-12-08",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-10",
+      "date": "2026-12-08",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-08T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-1-2026-12-09",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-1",
+      "date": "2026-12-09",
+      "status": "absent",
+      "remarks": "Medical leave",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-2-2026-12-09",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-2",
+      "date": "2026-12-09",
+      "status": "late",
+      "remarks": "Transit delay",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-3-2026-12-09",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-3",
+      "date": "2026-12-09",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-4-2026-12-09",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-4",
+      "date": "2026-12-09",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-5-2026-12-09",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-5",
+      "date": "2026-12-09",
+      "status": "absent",
+      "remarks": "Unexcused absence",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-6-2026-12-09",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-6",
+      "date": "2026-12-09",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-7-2026-12-09",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-7",
+      "date": "2026-12-09",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-8-2026-12-09",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-8",
+      "date": "2026-12-09",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-9-2026-12-09",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-9",
+      "date": "2026-12-09",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-10-2026-12-09",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-10",
+      "date": "2026-12-09",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-1-2026-12-09",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-1",
+      "date": "2026-12-09",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-2-2026-12-09",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-2",
+      "date": "2026-12-09",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-3-2026-12-09",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-3",
+      "date": "2026-12-09",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-4-2026-12-09",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-4",
+      "date": "2026-12-09",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-5-2026-12-09",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-5",
+      "date": "2026-12-09",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-6-2026-12-09",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-6",
+      "date": "2026-12-09",
+      "status": "excused",
+      "remarks": "College symposium",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-7-2026-12-09",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-7",
+      "date": "2026-12-09",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-8-2026-12-09",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-8",
+      "date": "2026-12-09",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-9-2026-12-09",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-9",
+      "date": "2026-12-09",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-10-2026-12-09",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-10",
+      "date": "2026-12-09",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-1-2026-12-09",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-1",
+      "date": "2026-12-09",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-2-2026-12-09",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-2",
+      "date": "2026-12-09",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-3-2026-12-09",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-3",
+      "date": "2026-12-09",
+      "status": "late",
+      "remarks": "Transit delay",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-4-2026-12-09",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-4",
+      "date": "2026-12-09",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-5-2026-12-09",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-5",
+      "date": "2026-12-09",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-6-2026-12-09",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-6",
+      "date": "2026-12-09",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-7-2026-12-09",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-7",
+      "date": "2026-12-09",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-8-2026-12-09",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-8",
+      "date": "2026-12-09",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-9-2026-12-09",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-9",
+      "date": "2026-12-09",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-10-2026-12-09",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-10",
+      "date": "2026-12-09",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-1-2026-12-10",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-1",
+      "date": "2026-12-10",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-2-2026-12-10",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-2",
+      "date": "2026-12-10",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-3-2026-12-10",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-3",
+      "date": "2026-12-10",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-4-2026-12-10",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-4",
+      "date": "2026-12-10",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-5-2026-12-10",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-5",
+      "date": "2026-12-10",
+      "status": "late",
+      "remarks": "Transit delay",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-6-2026-12-10",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-6",
+      "date": "2026-12-10",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-7-2026-12-10",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-7",
+      "date": "2026-12-10",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-8-2026-12-10",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-8",
+      "date": "2026-12-10",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-9-2026-12-10",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-9",
+      "date": "2026-12-10",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-10-2026-12-10",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-10",
+      "date": "2026-12-10",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-1-2026-12-10",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-1",
+      "date": "2026-12-10",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-2-2026-12-10",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-2",
+      "date": "2026-12-10",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-3-2026-12-10",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-3",
+      "date": "2026-12-10",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-4-2026-12-10",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-4",
+      "date": "2026-12-10",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-5-2026-12-10",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-5",
+      "date": "2026-12-10",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-6-2026-12-10",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-6",
+      "date": "2026-12-10",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-7-2026-12-10",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-7",
+      "date": "2026-12-10",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-8-2026-12-10",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-8",
+      "date": "2026-12-10",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-9-2026-12-10",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-9",
+      "date": "2026-12-10",
+      "status": "absent",
+      "remarks": "Missed lab session",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-10-2026-12-10",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-10",
+      "date": "2026-12-10",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-1-2026-12-10",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-1",
+      "date": "2026-12-10",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-2-2026-12-10",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-2",
+      "date": "2026-12-10",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-3-2026-12-10",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-3",
+      "date": "2026-12-10",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-4-2026-12-10",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-4",
+      "date": "2026-12-10",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-5-2026-12-10",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-5",
+      "date": "2026-12-10",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-6-2026-12-10",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-6",
+      "date": "2026-12-10",
+      "status": "late",
+      "remarks": "Transit delay",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-7-2026-12-10",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-7",
+      "date": "2026-12-10",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-8-2026-12-10",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-8",
+      "date": "2026-12-10",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-9-2026-12-10",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-9",
+      "date": "2026-12-10",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-10-2026-12-10",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-10",
+      "date": "2026-12-10",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-1-2026-12-11",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-1",
+      "date": "2026-12-11",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-2-2026-12-11",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-2",
+      "date": "2026-12-11",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-3-2026-12-11",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-3",
+      "date": "2026-12-11",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-4-2026-12-11",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-4",
+      "date": "2026-12-11",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-5-2026-12-11",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-5",
+      "date": "2026-12-11",
+      "status": "absent",
+      "remarks": "Unexcused absence",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-6-2026-12-11",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-6",
+      "date": "2026-12-11",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-7-2026-12-11",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-7",
+      "date": "2026-12-11",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-8-2026-12-11",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-8",
+      "date": "2026-12-11",
+      "status": "late",
+      "remarks": "Transit delay",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-9-2026-12-11",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-9",
+      "date": "2026-12-11",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-10-2026-12-11",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-10",
+      "date": "2026-12-11",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-1-2026-12-11",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-1",
+      "date": "2026-12-11",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-2-2026-12-11",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-2",
+      "date": "2026-12-11",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-3-2026-12-11",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-3",
+      "date": "2026-12-11",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-4-2026-12-11",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-4",
+      "date": "2026-12-11",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-5-2026-12-11",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-5",
+      "date": "2026-12-11",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-6-2026-12-11",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-6",
+      "date": "2026-12-11",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-7-2026-12-11",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-7",
+      "date": "2026-12-11",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-8-2026-12-11",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-8",
+      "date": "2026-12-11",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-9-2026-12-11",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-9",
+      "date": "2026-12-11",
+      "status": "absent",
+      "remarks": "Missed lab session",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-10-2026-12-11",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-10",
+      "date": "2026-12-11",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-1-2026-12-11",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-1",
+      "date": "2026-12-11",
+      "status": "excused",
+      "remarks": "College symposium",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-2-2026-12-11",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-2",
+      "date": "2026-12-11",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-3-2026-12-11",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-3",
+      "date": "2026-12-11",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-4-2026-12-11",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-4",
+      "date": "2026-12-11",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-5-2026-12-11",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-5",
+      "date": "2026-12-11",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-6-2026-12-11",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-6",
+      "date": "2026-12-11",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-7-2026-12-11",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-7",
+      "date": "2026-12-11",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-8-2026-12-11",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-8",
+      "date": "2026-12-11",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-9-2026-12-11",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-9",
+      "date": "2026-12-11",
+      "status": "late",
+      "remarks": "Transit delay",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-10-2026-12-11",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-10",
+      "date": "2026-12-11",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-1-2026-12-14",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-1",
+      "date": "2026-12-14",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-2-2026-12-14",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-2",
+      "date": "2026-12-14",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-3-2026-12-14",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-3",
+      "date": "2026-12-14",
+      "status": "excused",
+      "remarks": "College symposium",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-4-2026-12-14",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-4",
+      "date": "2026-12-14",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-5-2026-12-14",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-5",
+      "date": "2026-12-14",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-6-2026-12-14",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-6",
+      "date": "2026-12-14",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-7-2026-12-14",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-7",
+      "date": "2026-12-14",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-8-2026-12-14",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-8",
+      "date": "2026-12-14",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-9-2026-12-14",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-9",
+      "date": "2026-12-14",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-10-2026-12-14",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-10",
+      "date": "2026-12-14",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-1-2026-12-14",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-1",
+      "date": "2026-12-14",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-2-2026-12-14",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-2",
+      "date": "2026-12-14",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-3-2026-12-14",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-3",
+      "date": "2026-12-14",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-4-2026-12-14",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-4",
+      "date": "2026-12-14",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-5-2026-12-14",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-5",
+      "date": "2026-12-14",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-6-2026-12-14",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-6",
+      "date": "2026-12-14",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-7-2026-12-14",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-7",
+      "date": "2026-12-14",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-8-2026-12-14",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-8",
+      "date": "2026-12-14",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-9-2026-12-14",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-9",
+      "date": "2026-12-14",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-10-2026-12-14",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-10",
+      "date": "2026-12-14",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-1-2026-12-14",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-1",
+      "date": "2026-12-14",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-2-2026-12-14",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-2",
+      "date": "2026-12-14",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-3-2026-12-14",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-3",
+      "date": "2026-12-14",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-4-2026-12-14",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-4",
+      "date": "2026-12-14",
+      "status": "excused",
+      "remarks": "College symposium",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-5-2026-12-14",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-5",
+      "date": "2026-12-14",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-6-2026-12-14",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-6",
+      "date": "2026-12-14",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-7-2026-12-14",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-7",
+      "date": "2026-12-14",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-8-2026-12-14",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-8",
+      "date": "2026-12-14",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-9-2026-12-14",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-9",
+      "date": "2026-12-14",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-10-2026-12-14",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-10",
+      "date": "2026-12-14",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-14T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-1-2026-12-15",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-1",
+      "date": "2026-12-15",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-2-2026-12-15",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-2",
+      "date": "2026-12-15",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-3-2026-12-15",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-3",
+      "date": "2026-12-15",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-4-2026-12-15",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-4",
+      "date": "2026-12-15",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-5-2026-12-15",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-5",
+      "date": "2026-12-15",
+      "status": "absent",
+      "remarks": "Unexcused absence",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-6-2026-12-15",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-6",
+      "date": "2026-12-15",
+      "status": "excused",
+      "remarks": "College symposium",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-7-2026-12-15",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-7",
+      "date": "2026-12-15",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-8-2026-12-15",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-8",
+      "date": "2026-12-15",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-9-2026-12-15",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-9",
+      "date": "2026-12-15",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-10-2026-12-15",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-10",
+      "date": "2026-12-15",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-1-2026-12-15",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-1",
+      "date": "2026-12-15",
+      "status": "late",
+      "remarks": "Arrived 10 min late",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-2-2026-12-15",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-2",
+      "date": "2026-12-15",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-3-2026-12-15",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-3",
+      "date": "2026-12-15",
+      "status": "late",
+      "remarks": "Transit delay",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-4-2026-12-15",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-4",
+      "date": "2026-12-15",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-5-2026-12-15",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-5",
+      "date": "2026-12-15",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-6-2026-12-15",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-6",
+      "date": "2026-12-15",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-7-2026-12-15",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-7",
+      "date": "2026-12-15",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-8-2026-12-15",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-8",
+      "date": "2026-12-15",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-9-2026-12-15",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-9",
+      "date": "2026-12-15",
+      "status": "absent",
+      "remarks": "Missed lab session",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-10-2026-12-15",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-10",
+      "date": "2026-12-15",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-1-2026-12-15",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-1",
+      "date": "2026-12-15",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-2-2026-12-15",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-2",
+      "date": "2026-12-15",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-3-2026-12-15",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-3",
+      "date": "2026-12-15",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-4-2026-12-15",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-4",
+      "date": "2026-12-15",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-5-2026-12-15",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-5",
+      "date": "2026-12-15",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-6-2026-12-15",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-6",
+      "date": "2026-12-15",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-7-2026-12-15",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-7",
+      "date": "2026-12-15",
+      "status": "excused",
+      "remarks": "College symposium",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-8-2026-12-15",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-8",
+      "date": "2026-12-15",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-9-2026-12-15",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-9",
+      "date": "2026-12-15",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-10-2026-12-15",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-10",
+      "date": "2026-12-15",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-15T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-1-2026-12-16",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-1",
+      "date": "2026-12-16",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-2-2026-12-16",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-2",
+      "date": "2026-12-16",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-3-2026-12-16",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-3",
+      "date": "2026-12-16",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-4-2026-12-16",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-4",
+      "date": "2026-12-16",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-5-2026-12-16",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-5",
+      "date": "2026-12-16",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-6-2026-12-16",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-6",
+      "date": "2026-12-16",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-7-2026-12-16",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-7",
+      "date": "2026-12-16",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-8-2026-12-16",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-8",
+      "date": "2026-12-16",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-9-2026-12-16",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-9",
+      "date": "2026-12-16",
+      "status": "excused",
+      "remarks": "College symposium",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-10-2026-12-16",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-10",
+      "date": "2026-12-16",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-1-2026-12-16",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-1",
+      "date": "2026-12-16",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-2-2026-12-16",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-2",
+      "date": "2026-12-16",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-3-2026-12-16",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-3",
+      "date": "2026-12-16",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-4-2026-12-16",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-4",
+      "date": "2026-12-16",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-5-2026-12-16",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-5",
+      "date": "2026-12-16",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-6-2026-12-16",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-6",
+      "date": "2026-12-16",
+      "status": "late",
+      "remarks": "Transit delay",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-7-2026-12-16",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-7",
+      "date": "2026-12-16",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-8-2026-12-16",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-8",
+      "date": "2026-12-16",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-9-2026-12-16",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-9",
+      "date": "2026-12-16",
+      "status": "absent",
+      "remarks": "Missed lab session",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-10-2026-12-16",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-10",
+      "date": "2026-12-16",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-1-2026-12-16",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-1",
+      "date": "2026-12-16",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-2-2026-12-16",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-2",
+      "date": "2026-12-16",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-3-2026-12-16",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-3",
+      "date": "2026-12-16",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-4-2026-12-16",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-4",
+      "date": "2026-12-16",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-5-2026-12-16",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-5",
+      "date": "2026-12-16",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-6-2026-12-16",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-6",
+      "date": "2026-12-16",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-7-2026-12-16",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-7",
+      "date": "2026-12-16",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-8-2026-12-16",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-8",
+      "date": "2026-12-16",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-9-2026-12-16",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-9",
+      "date": "2026-12-16",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-10-2026-12-16",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-10",
+      "date": "2026-12-16",
+      "status": "excused",
+      "remarks": "College symposium",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-16T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-1-2026-12-17",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-1",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-2-2026-12-17",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-2",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-3-2026-12-17",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-3",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-4-2026-12-17",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-4",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-5-2026-12-17",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-5",
+      "date": "2026-12-17",
+      "status": "absent",
+      "remarks": "Unexcused absence",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-6-2026-12-17",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-6",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-7-2026-12-17",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-7",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-8-2026-12-17",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-8",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-9-2026-12-17",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-9",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-10-2026-12-17",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-10",
+      "date": "2026-12-17",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-1-2026-12-17",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-1",
+      "date": "2026-12-17",
+      "status": "excused",
+      "remarks": "College symposium",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-2-2026-12-17",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-2",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-3-2026-12-17",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-3",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-4-2026-12-17",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-4",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-5-2026-12-17",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-5",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-6-2026-12-17",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-6",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-7-2026-12-17",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-7",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-8-2026-12-17",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-8",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-9-2026-12-17",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-9",
+      "date": "2026-12-17",
+      "status": "late",
+      "remarks": "Transit delay",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-10-2026-12-17",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-10",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-1-2026-12-17",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-1",
+      "date": "2026-12-17",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-2-2026-12-17",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-2",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-3-2026-12-17",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-3",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-4-2026-12-17",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-4",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-5-2026-12-17",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-5",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-6-2026-12-17",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-6",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-7-2026-12-17",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-7",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-8-2026-12-17",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-8",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-9-2026-12-17",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-9",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-10-2026-12-17",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-10",
+      "date": "2026-12-17",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-1-2026-12-18",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-1",
+      "date": "2026-12-18",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-2-2026-12-18",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-2",
+      "date": "2026-12-18",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-3-2026-12-18",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-3",
+      "date": "2026-12-18",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-4-2026-12-18",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-4",
+      "date": "2026-12-18",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-5-2026-12-18",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-5",
+      "date": "2026-12-18",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-6-2026-12-18",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-6",
+      "date": "2026-12-18",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-7-2026-12-18",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-7",
+      "date": "2026-12-18",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-8-2026-12-18",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-8",
+      "date": "2026-12-18",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-9-2026-12-18",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-9",
+      "date": "2026-12-18",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs301-u-stu-10-2026-12-18",
+      "courseId": "c-cs301",
+      "studentId": "u-stu-10",
+      "date": "2026-12-18",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-1-2026-12-18",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-1",
+      "date": "2026-12-18",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-2-2026-12-18",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-2",
+      "date": "2026-12-18",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-3-2026-12-18",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-3",
+      "date": "2026-12-18",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-4-2026-12-18",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-4",
+      "date": "2026-12-18",
+      "status": "excused",
+      "remarks": "College symposium",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-5-2026-12-18",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-5",
+      "date": "2026-12-18",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-6-2026-12-18",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-6",
+      "date": "2026-12-18",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-7-2026-12-18",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-7",
+      "date": "2026-12-18",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-8-2026-12-18",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-8",
+      "date": "2026-12-18",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-9-2026-12-18",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-9",
+      "date": "2026-12-18",
+      "status": "absent",
+      "remarks": "Missed lab session",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs304-u-stu-10-2026-12-18",
+      "courseId": "c-cs304",
+      "studentId": "u-stu-10",
+      "date": "2026-12-18",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-prachi",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-1-2026-12-18",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-1",
+      "date": "2026-12-18",
+      "status": "late",
+      "remarks": "Transit delay",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-2-2026-12-18",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-2",
+      "date": "2026-12-18",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-3-2026-12-18",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-3",
+      "date": "2026-12-18",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-4-2026-12-18",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-4",
+      "date": "2026-12-18",
+      "status": "absent",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-5-2026-12-18",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-5",
+      "date": "2026-12-18",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-6-2026-12-18",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-6",
+      "date": "2026-12-18",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-7-2026-12-18",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-7",
+      "date": "2026-12-18",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-8-2026-12-18",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-8",
+      "date": "2026-12-18",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-9-2026-12-18",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-9",
+      "date": "2026-12-18",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-10-2026-12-18",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-10",
+      "date": "2026-12-18",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-tch-2",
+      "updatedAt": "2026-12-18T10:15:00.000Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-1-2026-12-20",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-1",
+      "date": "2026-12-20",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-admin-1",
+      "updatedAt": "2026-12-20T02:39:10.165Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-2-2026-12-20",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-2",
+      "date": "2026-12-20",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-admin-1",
+      "updatedAt": "2026-12-20T02:39:10.165Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-3-2026-12-20",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-3",
+      "date": "2026-12-20",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-admin-1",
+      "updatedAt": "2026-12-20T02:39:10.165Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-4-2026-12-20",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-4",
+      "date": "2026-12-20",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-admin-1",
+      "updatedAt": "2026-12-20T02:39:10.165Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-5-2026-12-20",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-5",
+      "date": "2026-12-20",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-admin-1",
+      "updatedAt": "2026-12-20T02:39:10.165Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-6-2026-12-20",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-6",
+      "date": "2026-12-20",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-admin-1",
+      "updatedAt": "2026-12-20T02:39:10.165Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-7-2026-12-20",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-7",
+      "date": "2026-12-20",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-admin-1",
+      "updatedAt": "2026-12-20T02:39:10.165Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-8-2026-12-20",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-8",
+      "date": "2026-12-20",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-admin-1",
+      "updatedAt": "2026-12-20T02:39:10.165Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-9-2026-12-20",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-9",
+      "date": "2026-12-20",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-admin-1",
+      "updatedAt": "2026-12-20T02:39:10.165Z"
+    },
+    {
+      "id": "att-c-cs309-u-stu-10-2026-12-20",
+      "courseId": "c-cs309",
+      "studentId": "u-stu-10",
+      "date": "2026-12-20",
+      "status": "present",
+      "remarks": "",
+      "markedBy": "u-admin-1",
+      "updatedAt": "2026-12-20T02:39:10.165Z"
+    }
+  ],
+  "leaves": [
+    {
+      "id": "lv-1",
+      "studentId": "u-stu-1",
+      "courseId": "c-cs301",
+      "startDate": "2026-12-21",
+      "endDate": "2026-12-23",
+      "reason": "Scheduled dental procedure and recovery day.",
+      "status": "pending",
+      "createdAt": "2026-12-20T02:38:01.241Z",
+      "updatedAt": "2026-12-20T02:38:01.241Z"
+    },
+    {
+      "id": "lv-2",
+      "studentId": "u-stu-4",
+      "courseId": "c-cs309",
+      "startDate": "2026-12-21",
+      "endDate": "2026-12-21",
+      "reason": "Representing the department at the inter-college hackathon.",
+      "status": "pending",
+      "createdAt": "2026-12-20T02:38:01.241Z",
+      "updatedAt": "2026-12-20T02:38:01.241Z"
+    },
+    {
+      "id": "lv-3",
+      "studentId": "u-stu-2",
+      "courseId": "c-cs304",
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-19",
+      "reason": "Family function out of town.",
+      "status": "approved",
+      "reviewedBy": "u-tch-prachi",
+      "reviewNote": "Approved. Please review Lab 6 notes.",
+      "createdAt": "2026-12-19T02:38:01.947Z",
+      "updatedAt": "2026-12-19T02:38:01.947Z"
+    }
+  ]
+}

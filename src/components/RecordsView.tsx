@@ -253,20 +253,26 @@ export function RecordsView({ user, onNotify }: RecordsViewProps) {
 
           {mode !== 'calendar' ? (
             <>
-              <input
-                type="date"
-                aria-label="From date"
-                value={fromDate}
-                onChange={(e) => setFromDate(e.target.value)}
-                className="w-full h-9 px-3 text-sm font-mono tabular-nums bg-white border border-[#D0D5DD] rounded-md outline-none focus:border-[#1D4ED8]"
-              />
-              <input
-                type="date"
-                aria-label="To date"
-                value={toDate}
-                onChange={(e) => setToDate(e.target.value)}
-                className="w-full h-9 px-3 text-sm font-mono tabular-nums bg-white border border-[#D0D5DD] rounded-md outline-none focus:border-[#1D4ED8]"
-              />
+              <div className="relative">
+                <span className="text-[10px] font-medium text-[#64748B] absolute -top-2 left-2 bg-white px-1">From</span>
+                <input
+                  type="date"
+                  aria-label="From date"
+                  value={fromDate}
+                  onChange={(e) => setFromDate(e.target.value)}
+                  className="w-full h-9 px-3 text-sm font-mono tabular-nums bg-white border border-[#D0D5DD] rounded-md outline-none focus:border-[#1D4ED8]"
+                />
+              </div>
+              <div className="relative">
+                <span className="text-[10px] font-medium text-[#64748B] absolute -top-2 left-2 bg-white px-1">To</span>
+                <input
+                  type="date"
+                  aria-label="To date"
+                  value={toDate}
+                  onChange={(e) => setToDate(e.target.value)}
+                  className="w-full h-9 px-3 text-sm font-mono tabular-nums bg-white border border-[#D0D5DD] rounded-md outline-none focus:border-[#1D4ED8]"
+                />
+              </div>
               {mode === 'ledger' ? (
                 <select
                   value={status}
@@ -288,7 +294,7 @@ export function RecordsView({ user, onNotify }: RecordsViewProps) {
                     setCourseId('');
                     setSearch('');
                   }}
-                  className="h-9 px-3 text-xs font-medium text-[#475569] border border-[#D0D5DD] hover:bg-[#F8FAFC] rounded-md"
+                  className="h-9 px-3 text-xs font-medium text-[#475569] border border-[#D0D5DD] hover:bg-[#F8FAFC] rounded-md transition-colors"
                 >
                   Clear filters
                 </button>

@@ -784,6 +784,10 @@ app.patch('/api/users/:id', requireAuth, requireRole('admin'), (req: AuthedReque
   if (typeof req.body?.role === 'string') {
     const nextRole = req.body.role.trim().toLowerCase();
     if (nextRole === 'admin' || nextRole === 'teacher' || nextRole === 'student') {
+      if (nextRole === 'student' && store.courses.some((c) => c.teacherId === user.id)) {
+        res.status(400).json({ error: 'Reassign this teacher\'s courses before changing their role to student.' });
+        return;
+      }
       user.role = nextRole;
     }
   }
@@ -805,6 +809,14 @@ app.delete('/api/users/:id', requireAuth, requireRole('admin'), (req: AuthedRequ
   const idx = store.users.findIndex((u) => u.id === req.params.id);
   if (idx === -1) {
     res.status(404).json({ error: 'User not found.' });
+    return;
+  }
+  const target = store.users[idx];
+  const assignedCourses = store.courses.filter((c) => c.teacherId === target.id);
+  if (assignedCourses.length > 0) {
+    res.status(400).json({
+      error: `Reassign ${assignedCourses.map((c) => c.code).join(', ')} to another teacher before deleting ${target.name}.`,
+    });
     return;
   }
   const removed = store.users.splice(idx, 1)[0];
@@ -974,6 +986,11 @@ app.get('/api/attendance', requireAuth, (req: AuthedRequest, res: Response) => {
   const status = typeof req.query.status === 'string' ? req.query.status.toLowerCase() : '';
   const search = typeof req.query.search === 'string' ? req.query.search.trim().toLowerCase() : '';
 
+  if (from && to && isValidDateString(from) && isValidDateString(to) && from > to) {
+    res.status(400).json({ error: 'Start date cannot be later than end date.' });
+    return;
+  }
+
   const records = store.attendance
     .filter((a) => {
       if (!myCourseIds.has(a.courseId)) return false;
@@ -1084,6 +1101,11 @@ app.get('/api/attendance/report', requireAuth, (req: AuthedRequest, res: Respons
   const from = typeof req.query.from === 'string' ? req.query.from : '';
   const to = typeof req.query.to === 'string' ? req.query.to : '';
 
+  if (from && to && isValidDateString(from) && isValidDateString(to) && from > to) {
+    res.status(400).json({ error: 'Start date cannot be later than end date.' });
+    return;
+  }
+
   const rows: Array<{
     studentId: string;
     studentName: string;
@@ -1152,6 +1174,11 @@ app.get('/api/attendance/export.csv', requireAuth, (req: AuthedRequest, res: Res
   const courseFilter = typeof req.query.courseId === 'string' ? req.query.courseId : '';
   const from = typeof req.query.from === 'string' ? req.query.from : '';
   const to = typeof req.query.to === 'string' ? req.query.to : '';
+
+  if (from && to && isValidDateString(from) && isValidDateString(to) && from > to) {
+    res.status(400).json({ error: 'Start date cannot be later than end date.' });
+    return;
+  }
 
   const filtered = store.attendance
     .filter((a) => {
@@ -1266,6 +1293,11 @@ app.patch('/api/leaves/:id', requireAuth, requireRole('admin', 'teacher'), (req:
   const course = store.courses.find((c) => c.id === leave.courseId);
   if (user.role === 'teacher' && course?.teacherId !== user.id) {
     res.status(403).json({ error: 'You can only review leave requests for your own courses.' });
+    return;
+  }
+
+  if (leave.status !== 'pending') {
+    res.status(400).json({ error: `This leave request has already been ${leave.status}.` });
     return;
   }
 

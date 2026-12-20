@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { Plus, Trash2, Pencil, Users } from 'lucide-react';
 import { apiRequest } from '../lib/api';
+import { ConfirmDialog } from './ConfirmDialog';
 import type { Course, User } from '../types';
 
 interface CoursesViewProps {
@@ -34,6 +35,8 @@ export function CoursesView({ user, onNotify }: CoursesViewProps) {
   const [editRoom, setEditRoom] = useState('');
   const [editTeacherId, setEditTeacherId] = useState('');
   const [editStudentIds, setEditStudentIds] = useState<string[]>([]);
+  const [pendingDelete, setPendingDelete] = useState<Course | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -126,14 +129,20 @@ export function CoursesView({ user, onNotify }: CoursesViewProps) {
     }
   };
 
-  const handleDelete = async (course: Course) => {
+  const confirmDelete = async () => {
+    if (!pendingDelete) return;
+    setDeleting(true);
     setError('');
     try {
-      await apiRequest(`/api/courses/${encodeURIComponent(course.id)}`, { method: 'DELETE' });
-      onNotify(`Removed ${course.code}.`);
+      await apiRequest(`/api/courses/${encodeURIComponent(pendingDelete.id)}`, { method: 'DELETE' });
+      onNotify(`Removed ${pendingDelete.code}.`);
+      setPendingDelete(null);
       await loadData();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not remove course.');
+      setPendingDelete(null);
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -349,7 +358,7 @@ export function CoursesView({ user, onNotify }: CoursesViewProps) {
                           </button>
                           <button
                             type="button"
-                            onClick={() => handleDelete(c)}
+                            onClick={() => setPendingDelete(c)}
                             aria-label={`Delete ${c.code}`}
                             className="p-1.5 text-[#64748B] hover:text-[#B91C1C] transition-colors"
                           >
@@ -365,6 +374,21 @@ export function CoursesView({ user, onNotify }: CoursesViewProps) {
           </div>
         )}
       </div>
+
+      <ConfirmDialog
+        open={pendingDelete !== null}
+        title="Remove course"
+        description={
+          pendingDelete
+            ? `Remove ${pendingDelete.code} (${pendingDelete.name})? All attendance entries and leave requests tied to this course will also be removed.`
+            : ''
+        }
+        confirmLabel="Remove course"
+        destructive
+        busy={deleting}
+        onConfirm={confirmDelete}
+        onCancel={() => setPendingDelete(null)}
+      />
     </div>
   );
 }
