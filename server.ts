@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
 import JSZip from 'jszip';
-import { getOraclePhpProjectFiles } from './oraclePhpProject.ts';
+import { getXamppPhpProjectFiles } from './oraclePhpProject.ts';
 
 type UserRole = 'admin' | 'teacher' | 'student';
 type AttendanceStatus = 'present' | 'absent' | 'late' | 'excused';
@@ -1363,14 +1363,14 @@ const DIAGRAM_CATALOG = [
   {
     id: 'er',
     title: 'ER Diagram',
-    description: 'Oracle Database relational tables (rc_users, rc_courses, rc_enrollments, rc_attendance, rc_leaves) and summary view.',
+    description: 'XAMPP MySQL/MariaDB relational tables in ams.sql (rc_users, rc_courses, rc_enrollments, rc_attendance, rc_leaves) and summary view.',
     svgFile: 'ER_Diagram.svg',
     mdFile: 'ER_Diagram.md',
   },
   {
     id: 'gantt',
     title: 'Gantt Chart',
-    description: '10-week project timeline from requirements and schema design to Oracle PHP packaging and QA.',
+    description: '10-week project timeline from requirements and ams.sql schema design to XAMPP PHP packaging and QA.',
     svgFile: 'Gantt_Chart.svg',
     mdFile: 'Gantt_Chart.md',
   },
@@ -1384,7 +1384,7 @@ const DIAGRAM_CATALOG = [
   {
     id: 'class',
     title: 'Class Diagram',
-    description: 'UML class hierarchy for Admin, Teacher, Student, Course, AttendanceRecord, LeaveRequest, and OracleDatabase.',
+    description: 'UML class hierarchy for Admin, Teacher, Student, Course, AttendanceRecord, LeaveRequest, and MySQLDatabase (PDO).',
     svgFile: 'Class_Diagram.svg',
     mdFile: 'Class_Diagram.md',
   },
@@ -1425,17 +1425,17 @@ app.get('/api/diagrams/:filename', requireAuth, (req: AuthedRequest, res: Respon
   res.sendFile(resolved);
 });
 
-// ---------- Downloadable HTML + JS + PHP + Oracle Database Project Kit ----------
-app.get('/api/export/php-oracle/files', requireAuth, (_req: AuthedRequest, res: Response) => {
-  res.json({ files: getOraclePhpProjectFiles() });
-});
+// ---------- Downloadable HTML + JS + PHP + XAMPP MySQL (ams.sql) Project Kit ----------
+const sendXamppFiles = (_req: AuthedRequest, res: Response) => {
+  res.json({ files: getXamppPhpProjectFiles() });
+};
 
-app.get('/api/export/php-oracle.zip', requireAuth, async (_req: AuthedRequest, res: Response) => {
+const sendXamppZip = async (_req: AuthedRequest, res: Response) => {
   try {
     const zip = new JSZip();
-    const root = zip.folder('rollcall-oracle-php');
+    const root = zip.folder('rollcall-xampp-ams');
     if (root) {
-      getOraclePhpProjectFiles().forEach((file) => {
+      getXamppPhpProjectFiles().forEach((file) => {
         root.file(file.path, file.content);
       });
       // Bundle the DIAGRAMS folder inside the downloaded project ZIP
@@ -1451,12 +1451,18 @@ app.get('/api/export/php-oracle.zip', requireAuth, async (_req: AuthedRequest, r
     }
     const buffer = await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' });
     res.setHeader('Content-Type', 'application/zip');
-    res.setHeader('Content-Disposition', 'attachment; filename="rollcall-oracle-php.zip"');
+    res.setHeader('Content-Disposition', 'attachment; filename="rollcall-xampp-ams.zip"');
     res.send(buffer);
   } catch {
-    res.status(500).json({ error: 'Failed to generate PHP + Oracle project archive.' });
+    res.status(500).json({ error: 'Failed to generate XAMPP MySQL + PHP project archive.' });
   }
-});
+};
+
+app.get('/api/export/xampp-mysql/files', requireAuth, sendXamppFiles);
+app.get('/api/export/xampp-mysql.zip', requireAuth, sendXamppZip);
+// Backward-compatible aliases
+app.get('/api/export/php-oracle/files', requireAuth, sendXamppFiles);
+app.get('/api/export/php-oracle.zip', requireAuth, sendXamppZip);
 
 // ---------- Frontend Serving ----------
 async function startServer() {

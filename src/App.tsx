@@ -42,7 +42,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'leaves', label: 'Leave requests', icon: CalendarClock, roles: ['admin', 'teacher', 'student'] },
   { id: 'users', label: 'Users & roles', icon: Users, roles: ['admin'] },
   { id: 'diagrams', label: 'Diagrams', icon: GitBranch, roles: ['admin', 'teacher', 'student'] },
-  { id: 'oracle-kit', label: 'Oracle & PHP kit', icon: Code2, roles: ['admin', 'teacher', 'student'] },
+  { id: 'oracle-kit', label: 'XAMPP & PHP kit', icon: Code2, roles: ['admin', 'teacher', 'student'] },
 ];
 
 const ROLE_DISPLAY: Record<User['role'], string> = {

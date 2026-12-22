@@ -1,3 +1,7 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 export interface ProjectFile {
   path: string;
   language: string;
@@ -5,10 +9,23 @@ export interface ProjectFile {
   content: string;
 }
 
-export function getOraclePhpProjectFiles(): ProjectFile[] {
-  const readme = `# RollCall — Attendance Management System (HTML + JS + PHP + Oracle DB)
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const AMS_SQL_PATH = path.resolve(__dirname, 'sql', 'ams.sql');
 
-Complete localhost Attendance Management System designed to run inside **VS Code** using **PHP 8+**, **Oracle Database (19c / 21c / 23c Free XE)**, and vanilla **HTML5 / CSS3 / JavaScript**.
+function loadAmsSql(): string {
+  try {
+    return fs.readFileSync(AMS_SQL_PATH, 'utf8');
+  } catch {
+    return '-- sql/ams.sql not found on server.\n';
+  }
+}
+
+export function getXamppPhpProjectFiles(): ProjectFile[] {
+  const amsSql = loadAmsSql();
+
+  const readme = `# RollCall — Attendance Management System (HTML + JS + PHP + XAMPP MySQL)
+
+Complete localhost Attendance Management System built for **XAMPP (Apache + MySQL / MariaDB)** and **VS Code**, using PHP 8+ **PDO** prepared statements and the **\`ams.sql\`** database.
 
 ## Default Accounts (created by \`setup_passwords.php\`)
 
@@ -18,13 +35,14 @@ Complete localhost Attendance Management System designed to run inside **VS Code
 | Teacher | \`prachi@gmail.com\` | \`prachi\` |
 | Student | \`aysuh@gmail.com\` | \`ayush\` |
 
-> All passwords are stored as \`PASSWORD_BCRYPT\` hashes via PHP's \`password_hash()\` function. Never store plaintext passwords in production.
+> All passwords are stored as \`PASSWORD_BCRYPT\` hashes via PHP's \`password_hash()\` function.
 
 ## Folder Structure
 
 \`\`\`
-rollcall-oracle-php/
+rollcall-xampp-ams/
 ├── .env.example
+├── .htaccess
 ├── .vscode/
 │   ├── launch.json
 │   └── tasks.json
@@ -34,8 +52,7 @@ rollcall-oracle-php/
 │   ├── Flowchart.svg / .md
 │   └── Class_Diagram.svg / .md
 ├── sql/
-│   ├── schema.sql
-│   └── seed.sql
+│   └── ams.sql
 ├── config/
 │   ├── db.php
 │   └── auth.php
@@ -59,27 +76,43 @@ rollcall-oracle-php/
         └── app.js
 \`\`\`
 
-## Quick Start in VS Code (localhost)
+## Quick Start with XAMPP + VS Code
 
-1. Install **Oracle Database XE (21c/23c Free)** and **PHP 8.1+** with \`oci8\` enabled.
-2. Run \`sql/schema.sql\` and \`sql/seed.sql\` in SQL*Plus / SQL Developer as your app user (e.g. \`attendance_app\`).
-3. Copy \`.env.example\` to \`.env\` and fill in your Oracle credentials.
-4. Run once from VS Code terminal:
+1. Open the **XAMPP Control Panel** and start **Apache** and **MySQL**.
+2. Open **http://localhost/phpmyadmin** in your browser.
+3. Click **Import**, select **\`sql/ams.sql\`**, and click **Go**. This creates the **\`ams\`** database, tables, view, and seed records.
+4. Copy \`.env.example\` to \`.env\` (defaults already match XAMPP: user \`root\`, empty password, DB \`ams\`, port \`3306\`).
+5. Run once from your VS Code terminal to generate bcrypt password hashes in MySQL:
    \`\`\`bash
    php setup_passwords.php
    \`\`\`
-5. Start the localhost server (or press **Ctrl+Shift+B** in VS Code):
-   \`\`\`bash
-   php -S localhost:8000 -t public public/router.php
-   \`\`\`
-6. Open **http://localhost:8000** in your browser.
+   *(If PHP isn't in PATH on Windows, run \`C:\\xampp\\php\\php.exe setup_passwords.php\`.)*
+6. Launch locally (either option works):
+   - **Option A (VS Code built-in server)**: Press **Ctrl+Shift+B** or run \`php -S localhost:8000 -t public public/router.php\`, then open **http://localhost:8000**.
+   - **Option B (XAMPP htdocs)**: Copy this folder into \`C:\\xampp\\htdocs\\rollcall\`, then open **http://localhost/rollcall/** (auto-redirects to \`/public/\`). Apache \`mod_rewrite\` is enabled by default in XAMPP, and \`.htaccess\` blocks direct access to \`.env\`, \`sql/\`, \`config/\`, and \`setup_passwords.php\`.
 `;
 
-  const envExample = `# Oracle Database Connection Settings
-ORACLE_USER=attendance_app
-ORACLE_PASSWORD=ChangeThisStrongPass1!
-ORACLE_DSN=localhost:1521/XEPDB1
-ORACLE_CHARSET=AL32UTF8
+  const envExample = `# XAMPP MySQL / MariaDB Connection Settings
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_NAME=ams
+DB_USER=root
+DB_PASS=
+DB_CHARSET=utf8mb4
+`;
+
+  const htaccess = `Options -Indexes
+RewriteEngine On
+
+# Block direct HTTP access to sensitive files and setup script
+RewriteRule ^(\\.env|sql/|config/|setup_passwords\\.php) - [F,L]
+
+# Redirect http://localhost/rollcall/ to http://localhost/rollcall/public/
+RewriteRule ^$ public/ [R=302,L]
+
+# Map API calls cleanly for both /rollcall/public/api/* and /api/*
+RewriteRule ^public/api/([a-z]+)/?$ api/$1.php [L,QSA]
+RewriteRule ^api/([a-z]+)/?$ api/$1.php [L,QSA]
 `;
 
   const vscodeLaunch = `{
@@ -118,153 +151,6 @@ ORACLE_CHARSET=AL32UTF8
 }
 `;
 
-  const schemaSql = `-- ============================================================
--- RollCall Attendance Management System
--- Oracle Database 12c / 19c / 21c / 23c Schema
--- ============================================================
-
-CREATE TABLE rc_users (
-    id             NUMBER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
-    full_name      VARCHAR2(120) NOT NULL,
-    email          VARCHAR2(180) NOT NULL UNIQUE,
-    password_hash  VARCHAR2(255) NOT NULL,
-    role           VARCHAR2(20)  NOT NULL CHECK (role IN ('ADMIN', 'TEACHER', 'STUDENT')),
-    department     VARCHAR2(100) DEFAULT 'Computer Science' NOT NULL,
-    roll_number    VARCHAR2(40),
-    semester       VARCHAR2(40),
-    created_at     TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
-);
-
-CREATE INDEX idx_rc_users_role ON rc_users(role);
-
-CREATE TABLE rc_courses (
-    id             NUMBER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
-    course_code    VARCHAR2(24)  NOT NULL UNIQUE,
-    course_name    VARCHAR2(140) NOT NULL,
-    department     VARCHAR2(100) NOT NULL,
-    semester       VARCHAR2(40)  NOT NULL,
-    schedule_text  VARCHAR2(80)  NOT NULL,
-    room           VARCHAR2(40)  NOT NULL,
-    teacher_id     NUMBER        NOT NULL REFERENCES rc_users(id)
-);
-
-CREATE TABLE rc_enrollments (
-    course_id      NUMBER NOT NULL REFERENCES rc_courses(id) ON DELETE CASCADE,
-    student_id     NUMBER NOT NULL REFERENCES rc_users(id) ON DELETE CASCADE,
-    enrolled_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
-    PRIMARY KEY (course_id, student_id)
-);
-
-CREATE TABLE rc_attendance (
-    id             NUMBER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
-    course_id      NUMBER        NOT NULL REFERENCES rc_courses(id) ON DELETE CASCADE,
-    student_id     NUMBER        NOT NULL REFERENCES rc_users(id) ON DELETE CASCADE,
-    att_date       DATE          NOT NULL,
-    status         VARCHAR2(16)  NOT NULL CHECK (status IN ('PRESENT', 'ABSENT', 'LATE', 'EXCUSED')),
-    remarks        VARCHAR2(240),
-    marked_by      NUMBER        NOT NULL REFERENCES rc_users(id),
-    updated_at     TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
-    CONSTRAINT uq_rc_attendance UNIQUE (course_id, student_id, att_date)
-);
-
-CREATE INDEX idx_rc_att_course_date ON rc_attendance(course_id, att_date);
-CREATE INDEX idx_rc_att_student ON rc_attendance(student_id);
-
-CREATE TABLE rc_leaves (
-    id             NUMBER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
-    student_id     NUMBER        NOT NULL REFERENCES rc_users(id) ON DELETE CASCADE,
-    course_id      NUMBER        NOT NULL REFERENCES rc_courses(id) ON DELETE CASCADE,
-    start_date     DATE          NOT NULL,
-    end_date       DATE          NOT NULL,
-    reason         VARCHAR2(500) NOT NULL,
-    status         VARCHAR2(16)  DEFAULT 'PENDING' NOT NULL CHECK (status IN ('PENDING', 'APPROVED', 'REJECTED')),
-    reviewed_by    NUMBER        REFERENCES rc_users(id),
-    review_note    VARCHAR2(240),
-    created_at     TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
-    updated_at     TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
-);
-
-CREATE OR REPLACE VIEW v_student_attendance_summary AS
-SELECT
-    u.id AS student_id,
-    u.full_name AS student_name,
-    u.roll_number,
-    u.email,
-    c.id AS course_id,
-    c.course_code,
-    c.course_name,
-    COUNT(CASE WHEN a.status = 'PRESENT' THEN 1 END) AS present_count,
-    COUNT(CASE WHEN a.status = 'LATE' THEN 1 END) AS late_count,
-    COUNT(CASE WHEN a.status = 'ABSENT' THEN 1 END) AS absent_count,
-    COUNT(CASE WHEN a.status = 'EXCUSED' THEN 1 END) AS excused_count,
-    COUNT(a.id) AS total_sessions,
-    CASE
-        WHEN COUNT(CASE WHEN a.status != 'EXCUSED' THEN 1 END) = 0 THEN 100
-        ELSE ROUND(
-            (COUNT(CASE WHEN a.status IN ('PRESENT', 'LATE') THEN 1 END) * 100.0) /
-            COUNT(CASE WHEN a.status != 'EXCUSED' THEN 1 END),
-            1
-        )
-    END AS attendance_rate
-FROM rc_enrollments e
-JOIN rc_users u ON u.id = e.student_id
-JOIN rc_courses c ON c.id = e.course_id
-LEFT JOIN rc_attendance a ON a.course_id = e.course_id AND a.student_id = e.student_id
-GROUP BY u.id, u.full_name, u.roll_number, u.email, c.id, c.course_code, c.course_name;
-
-COMMIT;
-`;
-
-  const seedSql = `-- ============================================================
--- RollCall Seed Data (Oracle SQL)
--- Run setup_passwords.php immediately after to set bcrypt hashes.
--- ============================================================
-
-INSERT INTO rc_users (full_name, email, password_hash, role, department, roll_number, semester)
-VALUES ('Sanjay Verma', 'sanjay@gmail.com', 'PENDING_SETUP_HASH', 'ADMIN', 'Administration', NULL, NULL);
-
-INSERT INTO rc_users (full_name, email, password_hash, role, department, roll_number, semester)
-VALUES ('Prof. Prachi', 'prachi@gmail.com', 'PENDING_SETUP_HASH', 'TEACHER', 'Computer Science', NULL, NULL);
-
-INSERT INTO rc_users (full_name, email, password_hash, role, department, roll_number, semester)
-VALUES ('Ayush Sharma', 'aysuh@gmail.com', 'PENDING_SETUP_HASH', 'STUDENT', 'Computer Science', 'CS2026-001', 'Semester 4');
-
-INSERT INTO rc_users (full_name, email, password_hash, role, department, roll_number, semester)
-VALUES ('Priya Patel', 'priya.patel@campus.edu', 'PENDING_SETUP_HASH', 'STUDENT', 'Computer Science', 'CS2026-002', 'Semester 4');
-
-INSERT INTO rc_users (full_name, email, password_hash, role, department, roll_number, semester)
-VALUES ('Rohan Mehta', 'rohan.mehta@campus.edu', 'PENDING_SETUP_HASH', 'STUDENT', 'Computer Science', 'CS2026-003', 'Semester 4');
-
-INSERT INTO rc_users (full_name, email, password_hash, role, department, roll_number, semester)
-VALUES ('Sneha Kulkarni', 'sneha.k@campus.edu', 'PENDING_SETUP_HASH', 'STUDENT', 'Computer Science', 'CS2026-004', 'Semester 4');
-
-INSERT INTO rc_courses (course_code, course_name, department, semester, schedule_text, room, teacher_id)
-SELECT 'CS301', 'Database Management Systems', 'Computer Science', 'Semester 4', 'Mon / Wed / Fri · 09:30', 'Hall B-204', id
-FROM rc_users WHERE email = 'prachi@gmail.com';
-
-INSERT INTO rc_courses (course_code, course_name, department, semester, schedule_text, room, teacher_id)
-SELECT 'CS304', 'Web Technologies & PHP', 'Computer Science', 'Semester 4', 'Tue / Thu · 11:00', 'Lab C-102', id
-FROM rc_users WHERE email = 'prachi@gmail.com';
-
-INSERT INTO rc_courses (course_code, course_name, department, semester, schedule_text, room, teacher_id)
-SELECT 'CS309', 'Operating Systems', 'Computer Science', 'Semester 4', 'Mon / Wed · 14:00', 'Hall A-108', id
-FROM rc_users WHERE email = 'prachi@gmail.com';
-
-INSERT INTO rc_enrollments (course_id, student_id)
-SELECT c.id, u.id
-FROM rc_courses c
-CROSS JOIN rc_users u
-WHERE u.role = 'STUDENT';
-
-INSERT INTO rc_leaves (student_id, course_id, start_date, end_date, reason, status)
-SELECT u.id, c.id, TRUNC(SYSDATE) + 2, TRUNC(SYSDATE) + 3, 'Medical appointment and follow-up checkup.', 'PENDING'
-FROM rc_users u
-JOIN rc_courses c ON c.course_code = 'CS301'
-WHERE u.email = 'aysuh@gmail.com';
-
-COMMIT;
-`;
-
   const dbPhp = `<?php
 declare(strict_types=1);
 
@@ -287,67 +173,45 @@ function load_env_file(string $path): void {
 
 load_env_file(__DIR__ . '/../.env');
 
-function get_oracle_connection() {
-    static $conn = null;
-    if ($conn !== null) return $conn;
+function get_db_connection(): PDO {
+    static $pdo = null;
+    if ($pdo !== null) return $pdo;
 
-    if (!extension_loaded('oci8')) {
+    $host    = getenv('DB_HOST') ?: '127.0.0.1';
+    $port    = getenv('DB_PORT') ?: '3306';
+    $dbname  = getenv('DB_NAME') ?: 'ams';
+    $user    = getenv('DB_USER') ?: 'root';
+    $pass    = getenv('DB_PASS');
+    $pass    = ($pass === false) ? '' : $pass;
+    $charset = getenv('DB_CHARSET') ?: 'utf8mb4';
+
+    $dsn = "mysql:host={$host};port={$port};dbname={$dbname};charset={$charset}";
+    try {
+        $pdo = new PDO($dsn, $user, $pass, [
+            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES   => false,
+        ]);
+    } catch (PDOException $e) {
+        error_log('MySQL connection error: ' . $e->getMessage());
         http_response_code(500);
         header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(['error' => 'PHP oci8 extension is not enabled. Check php.ini.']);
+        echo json_encode(['error' => 'Database connection failed. Ensure XAMPP MySQL is running and sql/ams.sql is imported.']);
         exit;
     }
-
-    $user = getenv('ORACLE_USER') ?: 'attendance_app';
-    $pass = getenv('ORACLE_PASSWORD') ?: '';
-    $dsn  = getenv('ORACLE_DSN') ?: 'localhost:1521/XEPDB1';
-    $char = getenv('ORACLE_CHARSET') ?: 'AL32UTF8';
-
-    $conn = @oci_connect($user, $pass, $dsn, $char);
-    if (!$conn) {
-        $err = oci_error();
-        error_log('Oracle connection error: ' . ($err['message'] ?? 'unknown'));
-        http_response_code(500);
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(['error' => 'Database connection failed. Verify Oracle credentials in .env.']);
-        exit;
-    }
-    return $conn;
+    return $pdo;
 }
 
-function oracle_query_all($conn, string $sql, array $params = []): array {
-    $stmt = oci_parse($conn, $sql);
-    if (!$stmt) throw new RuntimeException((oci_error($conn))['message'] ?? 'Failed to parse SQL');
-    foreach ($params as $name => $value) {
-        oci_bind_by_name($stmt, $name, $params[$name]);
-    }
-    if (!oci_execute($stmt)) {
-        $err = oci_error($stmt);
-        oci_free_statement($stmt);
-        throw new RuntimeException($err['message'] ?? 'SQL execution failed');
-    }
-    $rows = [];
-    while ($row = oci_fetch_assoc($stmt)) {
-        $rows[] = array_change_key_case($row, CASE_LOWER);
-    }
-    oci_free_statement($stmt);
-    return $rows;
+function db_query_all(PDO $pdo, string $sql, array $params = []): array {
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
+    return $stmt->fetchAll();
 }
 
-function oracle_exec($conn, string $sql, array $params = [], int $mode = OCI_COMMIT_ON_SUCCESS): bool {
-    $stmt = oci_parse($conn, $sql);
-    if (!$stmt) throw new RuntimeException((oci_error($conn))['message'] ?? 'Failed to parse SQL');
-    foreach ($params as $name => $value) {
-        oci_bind_by_name($stmt, $name, $params[$name]);
-    }
-    $ok = oci_execute($stmt, $mode);
-    if (!$ok) {
-        $err = oci_error($stmt);
-        oci_free_statement($stmt);
-        throw new RuntimeException($err['message'] ?? 'SQL statement failed');
-    }
-    oci_free_statement($stmt);
-    return true;
+function db_exec(PDO $pdo, string $sql, array $params = []): int {
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
+    return $stmt->rowCount();
 }
 `;
 
@@ -388,6 +252,11 @@ function require_auth(): array {
     return $_SESSION['user'];
 }
 
+function is_valid_date(string $date): bool {
+    if (!preg_match('/^(\\d{4})-(\\d{2})-(\\d{2})$/', $date, $m)) return false;
+    return checkdate((int)$m[2], (int)$m[3], (int)$m[1]);
+}
+
 function require_role(array $allowedRoles): array {
     $user = require_auth();
     if (!in_array($user['role'], $allowedRoles, true)) {
@@ -410,23 +279,25 @@ require_once __DIR__ . '/config/db.php';
 $accounts = [
     ['email' => 'sanjay@gmail.com',       'password' => 'sanjay'],
     ['email' => 'prachi@gmail.com',       'password' => 'prachi'],
+    ['email' => 'vikram@campus.edu',      'password' => 'teacher'],
     ['email' => 'aysuh@gmail.com',        'password' => 'ayush'],
     ['email' => 'priya.patel@campus.edu', 'password' => 'student123'],
     ['email' => 'rohan.mehta@campus.edu', 'password' => 'student123'],
     ['email' => 'sneha.k@campus.edu',     'password' => 'student123'],
+    ['email' => 'kabir.joshi@campus.edu', 'password' => 'student123'],
 ];
 
-$conn = get_oracle_connection();
+$pdo = get_db_connection();
 foreach ($accounts as $acc) {
     $hash = password_hash($acc['password'], PASSWORD_BCRYPT);
-    oracle_exec(
-        $conn,
+    db_exec(
+        $pdo,
         'UPDATE rc_users SET password_hash = :hash WHERE LOWER(email) = LOWER(:email)',
         [':hash' => $hash, ':email' => $acc['email']]
     );
     echo "Updated bcrypt hash for {$acc['email']}\\n";
 }
-echo "Done. Run: php -S localhost:8000 -t public public/router.php\\n";
+echo "Done. Start server with: php -S localhost:8000 -t public public/router.php\\n";
 `;
 
   const routerPhp = `<?php
@@ -479,15 +350,21 @@ $email = strtolower(trim((string)($body['email'] ?? '')));
 $password = (string)($body['password'] ?? '');
 if ($email === '' || $password === '') send_json(['error' => 'Email and password are required.'], 400);
 
-$conn = get_oracle_connection();
-$rows = oracle_query_all(
-    $conn,
+$pdo = get_db_connection();
+$rows = db_query_all(
+    $pdo,
     'SELECT id, full_name, email, password_hash, role, department, roll_number, semester
      FROM rc_users WHERE LOWER(email) = :email',
     [':email' => $email]
 );
 
-if (count($rows) === 0 || !password_verify($password, $rows[0]['password_hash'])) {
+if (count($rows) === 0) {
+    send_json(['error' => 'Invalid email or password.'], 401);
+}
+if ($rows[0]['password_hash'] === 'PENDING_SETUP_HASH') {
+    send_json(['error' => 'Initial passwords are not hashed yet. Run: php setup_passwords.php'], 400);
+}
+if (!password_verify($password, $rows[0]['password_hash'])) {
     send_json(['error' => 'Invalid email or password.'], 401);
 }
 
@@ -545,14 +422,14 @@ if ($current === '' || strlen($next) < 4) {
     send_json(['error' => 'Current password and a new password (4+ chars) are required.'], 400);
 }
 
-$conn = get_oracle_connection();
-$rows = oracle_query_all($conn, 'SELECT password_hash FROM rc_users WHERE id = :id', [':id' => $user['id']]);
+$pdo = get_db_connection();
+$rows = db_query_all($pdo, 'SELECT password_hash FROM rc_users WHERE id = :id', [':id' => $user['id']]);
 if (count($rows) === 0 || !password_verify($current, $rows[0]['password_hash'])) {
     send_json(['error' => 'Current password is incorrect.'], 401);
 }
 
 $hash = password_hash($next, PASSWORD_BCRYPT);
-oracle_exec($conn, 'UPDATE rc_users SET password_hash = :h WHERE id = :id', [':h' => $hash, ':id' => $user['id']]);
+db_exec($pdo, 'UPDATE rc_users SET password_hash = :h WHERE id = :id', [':h' => $hash, ':id' => $user['id']]);
 send_json(['ok' => true]);
 `;
 
@@ -562,24 +439,24 @@ require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../config/auth.php';
 
 $user = require_auth();
-$conn = get_oracle_connection();
+$pdo = get_db_connection();
 
 if ($user['role'] === 'student') {
-    $summary = oracle_query_all($conn, 'SELECT * FROM v_student_attendance_summary WHERE student_id = :sid ORDER BY course_code', [':sid' => $user['id']]);
-    $leaves = oracle_query_all($conn, "SELECT COUNT(*) AS cnt FROM rc_leaves WHERE student_id = :sid AND status = 'PENDING'", [':sid' => $user['id']]);
+    $summary = db_query_all($pdo, 'SELECT * FROM v_student_attendance_summary WHERE student_id = :sid ORDER BY course_code', [':sid' => $user['id']]);
+    $leaves = db_query_all($pdo, "SELECT COUNT(*) AS cnt FROM rc_leaves WHERE student_id = :sid AND status = 'PENDING'", [':sid' => $user['id']]);
     send_json(['role' => 'student', 'courses' => $summary, 'pending_leaves' => (int)($leaves[0]['cnt'] ?? 0)]);
 }
 
 if ($user['role'] === 'teacher') {
-    $courses = oracle_query_all(
-        $conn,
+    $courses = db_query_all(
+        $pdo,
         'SELECT c.id, c.course_code, c.course_name, c.schedule_text, c.room,
                 (SELECT COUNT(*) FROM rc_enrollments e WHERE e.course_id = c.id) AS student_count
          FROM rc_courses c WHERE c.teacher_id = :tid ORDER BY c.course_code',
         [':tid' => $user['id']]
     );
-    $shortages = oracle_query_all(
-        $conn,
+    $shortages = db_query_all(
+        $pdo,
         'SELECT s.* FROM v_student_attendance_summary s
          JOIN rc_courses c ON c.id = s.course_id
          WHERE c.teacher_id = :tid AND s.total_sessions > 0 AND s.attendance_rate < 75
@@ -589,16 +466,15 @@ if ($user['role'] === 'teacher') {
     send_json(['role' => 'teacher', 'courses' => $courses, 'shortages' => $shortages]);
 }
 
-$counts = oracle_query_all(
-    $conn,
+$counts = db_query_all(
+    $pdo,
     "SELECT
         (SELECT COUNT(*) FROM rc_users WHERE role = 'STUDENT') AS students,
         (SELECT COUNT(*) FROM rc_users WHERE role = 'TEACHER') AS teachers,
         (SELECT COUNT(*) FROM rc_courses) AS courses,
-        (SELECT COUNT(*) FROM rc_leaves WHERE status = 'PENDING') AS pending_leaves
-     FROM dual"
+        (SELECT COUNT(*) FROM rc_leaves WHERE status = 'PENDING') AS pending_leaves"
 );
-$shortages = oracle_query_all($conn, 'SELECT * FROM v_student_attendance_summary WHERE total_sessions > 0 AND attendance_rate < 75 ORDER BY attendance_rate ASC');
+$shortages = db_query_all($pdo, 'SELECT * FROM v_student_attendance_summary WHERE total_sessions > 0 AND attendance_rate < 75 ORDER BY attendance_rate ASC');
 send_json(['role' => 'admin', 'counts' => $counts[0] ?? [], 'shortages' => $shortages]);
 `;
 
@@ -608,18 +484,22 @@ require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../config/auth.php';
 
 $user = require_auth();
-$conn = get_oracle_connection();
+$pdo = get_db_connection();
 $method = $_SERVER['REQUEST_METHOD'];
 
 if ($method === 'GET') {
     $courseId = isset($_GET['course_id']) && $_GET['course_id'] !== '' ? (int)$_GET['course_id'] : null;
-    $attDate  = isset($_GET['date']) && preg_match('/^\\d{4}-\\d{2}-\\d{2}$/', $_GET['date']) ? $_GET['date'] : null;
-    $from     = isset($_GET['from']) && preg_match('/^\\d{4}-\\d{2}-\\d{2}$/', $_GET['from']) ? $_GET['from'] : null;
-    $to       = isset($_GET['to']) && preg_match('/^\\d{4}-\\d{2}-\\d{2}$/', $_GET['to']) ? $_GET['to'] : null;
+    $attDate  = isset($_GET['date']) && is_valid_date($_GET['date']) ? $_GET['date'] : null;
+    $from     = isset($_GET['from']) && is_valid_date($_GET['from']) ? $_GET['from'] : null;
+    $to       = isset($_GET['to']) && is_valid_date($_GET['to']) ? $_GET['to'] : null;
+
+    if ($from !== null && $to !== null && $from > $to) {
+        send_json(['error' => 'Start date cannot be later than end date.'], 400);
+    }
 
     $sql = "SELECT a.id, a.course_id, c.course_code, c.course_name,
                    a.student_id, u.full_name AS student_name, u.roll_number,
-                   TO_CHAR(a.att_date, 'YYYY-MM-DD') AS att_date,
+                   DATE_FORMAT(a.att_date, '%Y-%m-%d') AS att_date,
                    LOWER(a.status) AS status, a.remarks
             FROM rc_attendance a
             JOIN rc_courses c ON c.id = a.course_id
@@ -635,12 +515,12 @@ if ($method === 'GET') {
         $params[':tid'] = $user['id'];
     }
     if ($courseId !== null) { $sql .= ' AND a.course_id = :cid'; $params[':cid'] = $courseId; }
-    if ($attDate !== null)  { $sql .= " AND a.att_date = TO_DATE(:adate, 'YYYY-MM-DD')"; $params[':adate'] = $attDate; }
-    if ($from !== null)     { $sql .= " AND a.att_date >= TO_DATE(:dfrom, 'YYYY-MM-DD')"; $params[':dfrom'] = $from; }
-    if ($to !== null)       { $sql .= " AND a.att_date <= TO_DATE(:dto, 'YYYY-MM-DD')"; $params[':dto'] = $to; }
+    if ($attDate !== null)  { $sql .= ' AND a.att_date = :adate'; $params[':adate'] = $attDate; }
+    if ($from !== null)     { $sql .= ' AND a.att_date >= :dfrom'; $params[':dfrom'] = $from; }
+    if ($to !== null)       { $sql .= ' AND a.att_date <= :dto'; $params[':dto'] = $to; }
 
     $sql .= ' ORDER BY a.att_date DESC, c.course_code ASC, u.roll_number ASC';
-    send_json(['records' => oracle_query_all($conn, $sql, $params)]);
+    send_json(['records' => db_query_all($pdo, $sql, $params)]);
 }
 
 if ($method === 'POST') {
@@ -650,39 +530,48 @@ if ($method === 'POST') {
     $attDate  = (string)($body['date'] ?? '');
     $entries  = $body['entries'] ?? [];
 
-    if ($courseId <= 0 || !preg_match('/^\\d{4}-\\d{2}-\\d{2}$/', $attDate) || !is_array($entries)) {
-        send_json(['error' => 'Valid course_id, date (YYYY-MM-DD), and entries array are required.'], 400);
+    if ($courseId <= 0 || !is_valid_date($attDate) || !is_array($entries)) {
+        send_json(['error' => 'Valid course_id, real calendar date (YYYY-MM-DD), and entries array are required.'], 400);
     }
 
     if ($user['role'] === 'teacher') {
-        $own = oracle_query_all($conn, 'SELECT id FROM rc_courses WHERE id = :cid AND teacher_id = :tid', [':cid' => $courseId, ':tid' => $user['id']]);
+        $own = db_query_all($pdo, 'SELECT id FROM rc_courses WHERE id = :cid AND teacher_id = :tid', [':cid' => $courseId, ':tid' => $user['id']]);
         if (count($own) === 0) send_json(['error' => 'You are not assigned to this course.'], 403);
     }
 
     $allowedStatus = ['PRESENT', 'ABSENT', 'LATE', 'EXCUSED'];
-    $mergeSql = "MERGE INTO rc_attendance t
-                 USING (SELECT :cid AS course_id, :sid AS student_id, TO_DATE(:adate, 'YYYY-MM-DD') AS att_date FROM dual) s
-                 ON (t.course_id = s.course_id AND t.student_id = s.student_id AND t.att_date = s.att_date)
-                 WHEN MATCHED THEN
-                   UPDATE SET t.status = :status, t.remarks = :remarks, t.marked_by = :mby, t.updated_at = CURRENT_TIMESTAMP
-                 WHEN NOT MATCHED THEN
-                   INSERT (course_id, student_id, att_date, status, remarks, marked_by)
-                   VALUES (s.course_id, s.student_id, s.att_date, :status, :remarks, :mby)";
+    $upsertSql = 'INSERT INTO rc_attendance (course_id, student_id, att_date, status, remarks, marked_by)
+                  VALUES (:cid, :sid, :adate, :status, :remarks, :mby)
+                  ON DUPLICATE KEY UPDATE
+                    status = VALUES(status),
+                    remarks = VALUES(remarks),
+                    marked_by = VALUES(marked_by),
+                    updated_at = CURRENT_TIMESTAMP';
 
+    $pdo->beginTransaction();
     $saved = 0;
-    foreach ($entries as $entry) {
-        $sid = (int)($entry['student_id'] ?? 0);
-        $status = strtoupper(trim((string)($entry['status'] ?? '')));
-        $remarks = substr(trim((string)($entry['remarks'] ?? '')), 0, 240);
-        if ($sid <= 0 || !in_array($status, $allowedStatus, true)) continue;
-        oracle_exec($conn, $mergeSql, [
-            ':cid' => $courseId, ':sid' => $sid, ':adate' => $attDate,
-            ':status' => $status, ':remarks' => $remarks, ':mby' => $user['id'],
-        ], OCI_NO_AUTO_COMMIT);
-        $saved++;
+    try {
+        foreach ($entries as $entry) {
+            $sid = (int)($entry['student_id'] ?? 0);
+            $status = strtoupper(trim((string)($entry['status'] ?? '')));
+            $remarks = substr(trim((string)($entry['remarks'] ?? '')), 0, 240);
+            if ($sid <= 0 || !in_array($status, $allowedStatus, true)) continue;
+            db_exec($pdo, $upsertSql, [
+                ':cid' => $courseId,
+                ':sid' => $sid,
+                ':adate' => $attDate,
+                ':status' => $status,
+                ':remarks' => $remarks !== '' ? $remarks : null,
+                ':mby' => $user['id'],
+            ]);
+            $saved++;
+        }
+        $pdo->commit();
+        send_json(['saved' => $saved]);
+    } catch (Throwable $e) {
+        $pdo->rollBack();
+        send_json(['error' => 'Failed to save attendance records.'], 500);
     }
-    oci_commit($conn);
-    send_json(['saved' => $saved]);
 }
 
 send_json(['error' => 'Method not allowed'], 405);
@@ -701,15 +590,19 @@ function csv_safe(string $v): string {
 }
 
 $user = require_auth();
-$conn = get_oracle_connection();
+$pdo = get_db_connection();
 
 $courseId = isset($_GET['course_id']) && $_GET['course_id'] !== '' ? (int)$_GET['course_id'] : null;
-$from     = isset($_GET['from']) && preg_match('/^\\d{4}-\\d{2}-\\d{2}$/', $_GET['from']) ? $_GET['from'] : null;
-$to       = isset($_GET['to']) && preg_match('/^\\d{4}-\\d{2}-\\d{2}$/', $_GET['to']) ? $_GET['to'] : null;
+$from     = isset($_GET['from']) && is_valid_date($_GET['from']) ? $_GET['from'] : null;
+$to       = isset($_GET['to']) && is_valid_date($_GET['to']) ? $_GET['to'] : null;
 
-$sql = "SELECT TO_CHAR(a.att_date, 'YYYY-MM-DD') AS att_date,
+if ($from !== null && $to !== null && $from > $to) {
+    send_json(['error' => 'Start date cannot be later than end date.'], 400);
+}
+
+$sql = "SELECT DATE_FORMAT(a.att_date, '%Y-%m-%d') AS att_date,
                c.course_code, c.course_name, u.roll_number, u.full_name,
-               a.status, NVL(a.remarks, '') AS remarks
+               a.status, COALESCE(a.remarks, '') AS remarks
         FROM rc_attendance a
         JOIN rc_courses c ON c.id = a.course_id
         JOIN rc_users u ON u.id = a.student_id
@@ -718,11 +611,11 @@ $params = [];
 if ($user['role'] === 'student') { $sql .= ' AND a.student_id = :sid'; $params[':sid'] = $user['id']; }
 elseif ($user['role'] === 'teacher') { $sql .= ' AND c.teacher_id = :tid'; $params[':tid'] = $user['id']; }
 if ($courseId !== null) { $sql .= ' AND a.course_id = :cid'; $params[':cid'] = $courseId; }
-if ($from !== null)     { $sql .= " AND a.att_date >= TO_DATE(:dfrom, 'YYYY-MM-DD')"; $params[':dfrom'] = $from; }
-if ($to !== null)       { $sql .= " AND a.att_date <= TO_DATE(:dto, 'YYYY-MM-DD')"; $params[':dto'] = $to; }
+if ($from !== null)     { $sql .= ' AND a.att_date >= :dfrom'; $params[':dfrom'] = $from; }
+if ($to !== null)       { $sql .= ' AND a.att_date <= :dto'; $params[':dto'] = $to; }
 $sql .= ' ORDER BY a.att_date DESC, c.course_code ASC';
 
-$rows = oracle_query_all($conn, $sql, $params);
+$rows = db_query_all($pdo, $sql, $params);
 header('Content-Type: text/csv; charset=utf-8');
 header('Content-Disposition: attachment; filename="rollcall-attendance.csv"');
 
@@ -746,28 +639,28 @@ require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../config/auth.php';
 
 $user = require_auth();
-$conn = get_oracle_connection();
+$pdo = get_db_connection();
 $method = $_SERVER['REQUEST_METHOD'];
 
 if ($method === 'GET') {
     if ($user['role'] === 'student') {
-        $rows = oracle_query_all($conn,
+        $rows = db_query_all($pdo,
             'SELECT c.id, c.course_code, c.course_name, c.department, c.semester, c.schedule_text, c.room, c.teacher_id, u.full_name AS teacher_name
              FROM rc_courses c JOIN rc_enrollments e ON e.course_id = c.id JOIN rc_users u ON u.id = c.teacher_id
              WHERE e.student_id = :sid ORDER BY c.course_code', [':sid' => $user['id']]);
     } elseif ($user['role'] === 'teacher') {
-        $rows = oracle_query_all($conn,
+        $rows = db_query_all($pdo,
             'SELECT c.id, c.course_code, c.course_name, c.department, c.semester, c.schedule_text, c.room, c.teacher_id, u.full_name AS teacher_name
              FROM rc_courses c JOIN rc_users u ON u.id = c.teacher_id
              WHERE c.teacher_id = :tid ORDER BY c.course_code', [':tid' => $user['id']]);
     } else {
-        $rows = oracle_query_all($conn,
+        $rows = db_query_all($pdo,
             'SELECT c.id, c.course_code, c.course_name, c.department, c.semester, c.schedule_text, c.room, c.teacher_id, u.full_name AS teacher_name
              FROM rc_courses c JOIN rc_users u ON u.id = c.teacher_id ORDER BY c.course_code');
     }
     if (!empty($_GET['include_students']) && $user['role'] !== 'student') {
         foreach ($rows as &$course) {
-            $course['students'] = oracle_query_all($conn,
+            $course['students'] = db_query_all($pdo,
                 'SELECT u.id, u.full_name AS name, u.email, u.roll_number
                  FROM rc_enrollments e JOIN rc_users u ON u.id = e.student_id
                  WHERE e.course_id = :cid ORDER BY u.roll_number, u.full_name', [':cid' => $course['id']]);
@@ -788,18 +681,24 @@ if ($method === 'POST') {
     $tid  = (int)($b['teacher_id'] ?? 0);
     if ($code === '' || $name === '' || $tid <= 0) send_json(['error' => 'Code, name, and teacher_id required.'], 400);
 
-    oracle_exec($conn,
-        'INSERT INTO rc_courses (course_code, course_name, department, semester, schedule_text, room, teacher_id)
-         VALUES (:code, :name, :dept, :sem, :sched, :room, :tid)',
-        [':code' => $code, ':name' => $name, ':dept' => $dept, ':sem' => $sem, ':sched' => $sched, ':room' => $room, ':tid' => $tid]);
-    send_json(['created' => true], 201);
+    try {
+        db_exec($pdo,
+            'INSERT INTO rc_courses (course_code, course_name, department, semester, schedule_text, room, teacher_id)
+             VALUES (:code, :name, :dept, :sem, :sched, :room, :tid)',
+            [':code' => $code, ':name' => $name, ':dept' => $dept, ':sem' => $sem, ':sched' => $sched, ':room' => $room, ':tid' => $tid]);
+        $courseId = (int)$pdo->lastInsertId();
+        db_exec($pdo, "INSERT IGNORE INTO rc_enrollments (course_id, student_id) SELECT :cid, id FROM rc_users WHERE role = 'STUDENT'", [':cid' => $courseId]);
+        send_json(['created' => true, 'id' => $courseId], 201);
+    } catch (PDOException $e) {
+        send_json(['error' => 'Could not create course (code may already exist).'], 409);
+    }
 }
 
 if ($method === 'DELETE') {
     require_role(['admin']);
     $cid = (int)($_GET['id'] ?? 0);
     if ($cid <= 0) send_json(['error' => 'Valid course id required.'], 400);
-    oracle_exec($conn, 'DELETE FROM rc_courses WHERE id = :id', [':id' => $cid]);
+    db_exec($pdo, 'DELETE FROM rc_courses WHERE id = :id', [':id' => $cid]);
     send_json(['deleted' => true]);
 }
 
@@ -812,13 +711,13 @@ require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../config/auth.php';
 
 $admin = require_role(['admin']);
-$conn = get_oracle_connection();
+$pdo = get_db_connection();
 $method = $_SERVER['REQUEST_METHOD'];
 
 if ($method === 'GET') {
-    $rows = oracle_query_all($conn,
+    $rows = db_query_all($pdo,
         "SELECT id, full_name AS name, email, LOWER(role) AS role, department, roll_number, semester,
-                TO_CHAR(created_at, 'YYYY-MM-DD') AS created_at
+                DATE_FORMAT(created_at, '%Y-%m-%d') AS created_at
          FROM rc_users ORDER BY role, full_name");
     send_json(['users' => $rows]);
 }
@@ -839,12 +738,16 @@ if ($method === 'POST') {
 
     $hash = password_hash($password, PASSWORD_BCRYPT);
     try {
-        oracle_exec($conn,
+        db_exec($pdo,
             'INSERT INTO rc_users (full_name, email, password_hash, role, department, roll_number)
              VALUES (:name, :email, :hash, :role, :dept, :roll)',
             [':name' => $name, ':email' => $email, ':hash' => $hash, ':role' => $role, ':dept' => $dept, ':roll' => $roll !== '' ? $roll : null]);
+        if ($role === 'STUDENT') {
+            $newId = (int)$pdo->lastInsertId();
+            db_exec($pdo, 'INSERT IGNORE INTO rc_enrollments (course_id, student_id) SELECT id, :sid FROM rc_courses', [':sid' => $newId]);
+        }
         send_json(['created' => true], 201);
-    } catch (Throwable $e) {
+    } catch (PDOException $e) {
         send_json(['error' => 'Could not create user (email may already exist).'], 409);
     }
 }
@@ -853,12 +756,21 @@ if ($method === 'PATCH') {
     $b = read_json_body();
     $id = (int)($b['id'] ?? 0);
     if ($id <= 0) send_json(['error' => 'User id required.'], 400);
-    if (!empty($b['password']) && strlen((string)$b['password']) >= 4) {
-        $hash = password_hash((string)$b['password'], PASSWORD_BCRYPT);
-        oracle_exec($conn, 'UPDATE rc_users SET password_hash = :h WHERE id = :id', [':h' => $hash, ':id' => $id]);
+    if (array_key_exists('password', $b) && trim((string)$b['password']) !== '') {
+        $pwd = (string)$b['password'];
+        if (strlen($pwd) < 4) send_json(['error' => 'New password must be at least 4 characters.'], 400);
+        $hash = password_hash($pwd, PASSWORD_BCRYPT);
+        db_exec($pdo, 'UPDATE rc_users SET password_hash = :h WHERE id = :id', [':h' => $hash, ':id' => $id]);
     }
-    if (!empty($b['name'])) {
-        oracle_exec($conn, 'UPDATE rc_users SET full_name = :n WHERE id = :id', [':n' => trim((string)$b['name']), ':id' => $id]);
+    if (isset($b['name']) && trim((string)$b['name']) !== '') {
+        db_exec($pdo, 'UPDATE rc_users SET full_name = :n WHERE id = :id', [':n' => trim((string)$b['name']), ':id' => $id]);
+    }
+    if (isset($b['department']) && trim((string)$b['department']) !== '') {
+        db_exec($pdo, 'UPDATE rc_users SET department = :d WHERE id = :id', [':d' => trim((string)$b['department']), ':id' => $id]);
+    }
+    if (array_key_exists('roll_number', $b)) {
+        $roll = trim((string)$b['roll_number']);
+        db_exec($pdo, 'UPDATE rc_users SET roll_number = :r WHERE id = :id', [':r' => $roll !== '' ? $roll : null, ':id' => $id]);
     }
     send_json(['updated' => true]);
 }
@@ -866,8 +778,20 @@ if ($method === 'PATCH') {
 if ($method === 'DELETE') {
     $id = (int)($_GET['id'] ?? 0);
     if ($id <= 0 || $id === (int)$admin['id']) send_json(['error' => 'Cannot delete this account.'], 400);
-    oracle_exec($conn, 'DELETE FROM rc_users WHERE id = :id', [':id' => $id]);
-    send_json(['deleted' => true]);
+    $assigned = db_query_all($pdo, 'SELECT course_code FROM rc_courses WHERE teacher_id = :id', [':id' => $id]);
+    if (count($assigned) > 0) {
+        send_json(['error' => 'Reassign this teacher\\'s courses before deleting their account.'], 400);
+    }
+    $marked = db_query_all($pdo, 'SELECT COUNT(*) AS cnt FROM rc_attendance WHERE marked_by = :id', [':id' => $id]);
+    if ((int)($marked[0]['cnt'] ?? 0) > 0) {
+        send_json(['error' => 'This user has marked attendance records and cannot be deleted yet.'], 400);
+    }
+    try {
+        db_exec($pdo, 'DELETE FROM rc_users WHERE id = :id', [':id' => $id]);
+        send_json(['deleted' => true]);
+    } catch (PDOException $e) {
+        send_json(['error' => 'Cannot delete user because related records still reference this account.'], 409);
+    }
 }
 
 send_json(['error' => 'Method not allowed'], 405);
@@ -879,14 +803,14 @@ require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../config/auth.php';
 
 $user = require_auth();
-$conn = get_oracle_connection();
+$pdo = get_db_connection();
 $method = $_SERVER['REQUEST_METHOD'];
 
 if ($method === 'GET') {
     $sql = "SELECT l.id, l.student_id, u.full_name AS student_name, u.roll_number,
                    l.course_id, c.course_code, c.course_name,
-                   TO_CHAR(l.start_date, 'YYYY-MM-DD') AS start_date,
-                   TO_CHAR(l.end_date, 'YYYY-MM-DD') AS end_date,
+                   DATE_FORMAT(l.start_date, '%Y-%m-%d') AS start_date,
+                   DATE_FORMAT(l.end_date, '%Y-%m-%d') AS end_date,
                    l.reason, LOWER(l.status) AS status, l.review_note
             FROM rc_leaves l
             JOIN rc_users u ON u.id = l.student_id
@@ -896,7 +820,7 @@ if ($method === 'GET') {
     if ($user['role'] === 'student') { $sql .= ' AND l.student_id = :sid'; $params[':sid'] = $user['id']; }
     elseif ($user['role'] === 'teacher') { $sql .= ' AND c.teacher_id = :tid'; $params[':tid'] = $user['id']; }
     $sql .= ' ORDER BY l.created_at DESC';
-    send_json(['leaves' => oracle_query_all($conn, $sql, $params)]);
+    send_json(['leaves' => db_query_all($pdo, $sql, $params)]);
 }
 
 if ($method === 'POST') {
@@ -906,12 +830,16 @@ if ($method === 'POST') {
     $start = (string)($body['start_date'] ?? '');
     $end = (string)($body['end_date'] ?? '');
     $reason = substr(trim((string)($body['reason'] ?? '')), 0, 500);
-    if ($courseId <= 0 || !preg_match('/^\\d{4}-\\d{2}-\\d{2}$/', $start) || !preg_match('/^\\d{4}-\\d{2}-\\d{2}$/', $end) || $reason === '') {
-        send_json(['error' => 'Course, valid dates, and reason are required.'], 400);
+    if ($courseId <= 0 || !is_valid_date($start) || !is_valid_date($end) || $reason === '' || $end < $start) {
+        send_json(['error' => 'Course, valid date range, and reason are required.'], 400);
     }
-    oracle_exec($conn,
+    $enrolled = db_query_all($pdo, 'SELECT 1 FROM rc_enrollments WHERE course_id = :cid AND student_id = :sid', [':cid' => $courseId, ':sid' => $user['id']]);
+    if (count($enrolled) === 0) {
+        send_json(['error' => 'You can only request leave for courses you are enrolled in.'], 403);
+    }
+    db_exec($pdo,
         "INSERT INTO rc_leaves (student_id, course_id, start_date, end_date, reason, status)
-         VALUES (:sid, :cid, TO_DATE(:sd, 'YYYY-MM-DD'), TO_DATE(:ed, 'YYYY-MM-DD'), :reason, 'PENDING')",
+         VALUES (:sid, :cid, :sd, :ed, :reason, 'PENDING')",
         [':sid' => $user['id'], ':cid' => $courseId, ':sd' => $start, ':ed' => $end, ':reason' => $reason]);
     send_json(['created' => true], 201);
 }
@@ -926,44 +854,61 @@ if ($method === 'PATCH') {
         send_json(['error' => 'Leave id and APPROVED/REJECTED status required.'], 400);
     }
 
-    $found = oracle_query_all($conn,
-        "SELECT student_id, course_id, TO_CHAR(start_date, 'YYYY-MM-DD') AS sd, TO_CHAR(end_date, 'YYYY-MM-DD') AS ed, reason
-         FROM rc_leaves WHERE id = :id", [':id' => $leaveId]);
+    $found = db_query_all($pdo,
+        "SELECT l.student_id, l.course_id, l.status, c.teacher_id,
+                DATE_FORMAT(l.start_date, '%Y-%m-%d') AS sd,
+                DATE_FORMAT(l.end_date, '%Y-%m-%d') AS ed,
+                l.reason
+         FROM rc_leaves l
+         JOIN rc_courses c ON c.id = l.course_id
+         WHERE l.id = :id", [':id' => $leaveId]);
     if (count($found) === 0) send_json(['error' => 'Leave not found.'], 404);
-
-    oracle_exec($conn,
-        'UPDATE rc_leaves SET status = :st, reviewed_by = :rby, review_note = :note, updated_at = CURRENT_TIMESTAMP WHERE id = :id',
-        [':st' => $status, ':rby' => $user['id'], ':note' => $note, ':id' => $leaveId], OCI_NO_AUTO_COMMIT);
-
-    // Auto-mark approved leave weekdays as EXCUSED in rc_attendance
-    $excusedDays = 0;
-    if ($status === 'APPROVED') {
-        $lv = $found[0];
-        $cur = new DateTimeImmutable($lv['sd']);
-        $end = new DateTimeImmutable($lv['ed']);
-        $mergeSql = "MERGE INTO rc_attendance t
-                     USING (SELECT :cid AS course_id, :sid AS student_id, TO_DATE(:adate, 'YYYY-MM-DD') AS att_date FROM dual) s
-                     ON (t.course_id = s.course_id AND t.student_id = s.student_id AND t.att_date = s.att_date)
-                     WHEN MATCHED THEN UPDATE SET t.status = 'EXCUSED', t.remarks = :rem, t.marked_by = :mby, t.updated_at = CURRENT_TIMESTAMP
-                     WHEN NOT MATCHED THEN INSERT (course_id, student_id, att_date, status, remarks, marked_by)
-                                           VALUES (s.course_id, s.student_id, s.att_date, 'EXCUSED', :rem, :mby)";
-        while ($cur <= $end && $excusedDays < 60) {
-            $dow = (int)$cur->format('N');
-            if ($dow < 6) {
-                oracle_exec($conn, $mergeSql, [
-                    ':cid' => (int)$lv['course_id'],
-                    ':sid' => (int)$lv['student_id'],
-                    ':adate' => $cur->format('Y-m-d'),
-                    ':rem' => substr('Approved leave: ' . $lv['reason'], 0, 200),
-                    ':mby' => $user['id'],
-                ], OCI_NO_AUTO_COMMIT);
-                $excusedDays++;
-            }
-            $cur = $cur->modify('+1 day');
-        }
+    $lv = $found[0];
+    if ($user['role'] === 'teacher' && (int)$lv['teacher_id'] !== (int)$user['id']) {
+        send_json(['error' => 'You can only review leave requests for your own courses.'], 403);
     }
-    oci_commit($conn);
-    send_json(['updated' => true, 'excused_days' => $excusedDays]);
+    if ($lv['status'] !== 'PENDING') {
+        send_json(['error' => 'This leave request has already been reviewed.'], 400);
+    }
+
+    $pdo->beginTransaction();
+    $excusedDays = 0;
+    try {
+        db_exec($pdo,
+            'UPDATE rc_leaves SET status = :st, reviewed_by = :rby, review_note = :note, updated_at = CURRENT_TIMESTAMP WHERE id = :id',
+            [':st' => $status, ':rby' => $user['id'], ':note' => $note, ':id' => $leaveId]);
+
+        if ($status === 'APPROVED') {
+            $cur = new DateTimeImmutable($lv['sd']);
+            $end = new DateTimeImmutable($lv['ed']);
+            $upsertSql = 'INSERT INTO rc_attendance (course_id, student_id, att_date, status, remarks, marked_by)
+                          VALUES (:cid, :sid, :adate, \'EXCUSED\', :rem, :mby)
+                          ON DUPLICATE KEY UPDATE
+                            status = \'EXCUSED\',
+                            remarks = VALUES(remarks),
+                            marked_by = VALUES(marked_by),
+                            updated_at = CURRENT_TIMESTAMP';
+            while ($cur <= $end && $excusedDays < 60) {
+                $dow = (int)$cur->format('N');
+                if ($dow < 6) {
+                    db_exec($pdo, $upsertSql, [
+                        ':cid'   => (int)$lv['course_id'],
+                        ':sid'   => (int)$lv['student_id'],
+                        ':adate' => $cur->format('Y-m-d'),
+                        ':rem'   => substr('Approved leave: ' . $lv['reason'], 0, 200),
+                        ':mby'   => $user['id'],
+                    ]);
+                    $excusedDays++;
+                }
+                $cur = $cur->modify('+1 day');
+            }
+        }
+        $pdo->commit();
+        send_json(['updated' => true, 'excused_days' => $excusedDays]);
+    } catch (Throwable $e) {
+        $pdo->rollBack();
+        send_json(['error' => 'Could not update leave request.'], 500);
+    }
 }
 
 send_json(['error' => 'Method not allowed'], 405);
@@ -975,13 +920,13 @@ send_json(['error' => 'Method not allowed'], 405);
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RollCall — Attendance Management System</title>
-  <link rel="stylesheet" href="/assets/styles.css" />
+  <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body>
   <div id="login-view" class="login-page">
     <form id="login-form" class="login-card">
       <h1>RollCall</h1>
-      <p class="subtitle">Attendance Management System · Oracle + PHP</p>
+      <p class="subtitle">Attendance Management System · XAMPP + PHP (ams.sql)</p>
       <div id="login-error" class="error-box" hidden></div>
       <label for="email">Email Address</label>
       <input id="email" type="email" required placeholder="sanjay@gmail.com" />
@@ -1018,7 +963,7 @@ send_json(['error' => 'Method not allowed'], 405);
     </main>
   </div>
 
-  <script src="/assets/app.js"></script>
+  <script src="assets/app.js"></script>
 </body>
 </html>
 `;
@@ -1093,7 +1038,8 @@ function el(tag, className, text) {
 }
 
 async function api(path, options = {}) {
-  const res = await fetch(path, {
+  const url = path.replace(/^\\/+/, '');
+  const res = await fetch(url, {
     credentials: 'same-origin',
     headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
     ...options,
@@ -1221,15 +1167,16 @@ async function renderMarkAttendance(root) {
       msg.textContent = 'Saving...';
       try {
         const res = await api('/api/attendance', { method: 'POST', body: JSON.stringify({ course_id: Number(course.id), date: dateInput.value, entries: rows.map((r) => ({ student_id: r.student_id, status: r.statusSel.value, remarks: r.note.value })) }) });
-        msg.textContent = 'Saved ' + res.saved + ' records in Oracle.';
+        msg.textContent = 'Saved ' + res.saved + ' records to MySQL (ams).';
       } catch (e) { msg.textContent = e.message; }
     };
   };
   select.onchange = buildRoster;
   buildRoster();
-  panel.append(tableHost, el('div', 'row-actions'), msg);
-  panel.children[2].style.marginTop = '12px';
-  panel.children[2].appendChild(saveBtn);
+  const actionWrap = el('div', 'row-actions');
+  actionWrap.style.marginTop = '12px';
+  actionWrap.appendChild(saveBtn);
+  panel.append(tableHost, actionWrap, msg);
   root.appendChild(panel);
 }
 
@@ -1241,7 +1188,7 @@ async function renderRecords(root) {
   const applyBtn = el('button', 'btn-primary', 'Filter Range');
   const csvBtn = el('a', 'btn-secondary', 'Download CSV');
   csvBtn.style.textDecoration = 'none';
-  csvBtn.href = '/api/export';
+  csvBtn.href = 'api/export';
   const row = el('div', 'row-actions');
   row.append(el('span', 'muted', 'From:'), fromInput, el('span', 'muted', 'To:'), toInput, applyBtn, csvBtn);
   filterPanel.appendChild(row);
@@ -1252,27 +1199,60 @@ async function renderRecords(root) {
     const qs = new URLSearchParams();
     if (fromInput.value) qs.set('from', fromInput.value);
     if (toInput.value) qs.set('to', toInput.value);
-    csvBtn.href = '/api/export' + (qs.toString() ? '?' + qs.toString() : '');
-    const { records } = await api('/api/attendance' + (qs.toString() ? '?' + qs.toString() : ''));
-    const table = el('table');
-    const htr = el('tr');
-    ['Date', 'Course', 'Student', 'Roll No', 'Status', 'Remarks'].forEach((h) => htr.appendChild(el('th', '', h)));
-    table.appendChild(el('thead')).appendChild(htr);
-    const tbody = table.appendChild(el('tbody'));
-    records.forEach((r) => {
-      const tr = el('tr');
-      tr.append(el('td', '', r.att_date), el('td', '', r.course_code), el('td', '', r.student_name), el('td', '', r.roll_number || '-'), el('td', 'status-' + r.status, r.status.toUpperCase()), el('td', '', r.remarks || '—'));
-      tbody.appendChild(tr);
-    });
-    tableHost.replaceChildren(table);
+    csvBtn.href = 'api/export' + (qs.toString() ? '?' + qs.toString() : '');
+    try {
+      const { records } = await api('api/attendance' + (qs.toString() ? '?' + qs.toString() : ''));
+      const table = el('table');
+      const htr = el('tr');
+      ['Date', 'Course', 'Student', 'Roll No', 'Status', 'Remarks'].forEach((h) => htr.appendChild(el('th', '', h)));
+      table.appendChild(el('thead')).appendChild(htr);
+      const tbody = table.appendChild(el('tbody'));
+      records.forEach((r) => {
+        const tr = el('tr');
+        tr.append(el('td', '', r.att_date), el('td', '', r.course_code), el('td', '', r.student_name), el('td', '', r.roll_number || '-'), el('td', 'status-' + r.status, r.status.toUpperCase()), el('td', '', r.remarks || '—'));
+        tbody.appendChild(tr);
+      });
+      tableHost.replaceChildren(table);
+    } catch (err) {
+      tableHost.replaceChildren(el('div', 'error-box', err.message));
+    }
   };
   applyBtn.onclick = load;
   await load();
 }
 
 async function renderCourses(root) {
-  const { courses } = await api('/api/courses');
   root.replaceChildren();
+  const feedback = el('div');
+  if (currentUser.role === 'admin') {
+    const { users } = await api('api/users');
+    const teachers = users.filter((u) => u.role === 'teacher');
+    const form = el('form', 'panel');
+    form.appendChild(el('h3', '', 'Add Course'));
+    const code = el('input'); code.placeholder = 'Code (e.g. CS312)'; code.required = true;
+    const name = el('input'); name.placeholder = 'Course Name'; name.required = true;
+    const sched = el('input'); sched.placeholder = 'Schedule (e.g. Mon / Wed · 10:00)';
+    const room = el('input'); room.placeholder = 'Room (e.g. Hall B-201)';
+    const tSel = el('select');
+    teachers.forEach((t) => { const o = el('option', '', t.name + ' (' + t.email + ')'); o.value = t.id; tSel.appendChild(o); });
+    const grid = el('div', 'form-grid'); grid.append(code, name, sched, room, tSel);
+    const btn = el('button', 'btn-primary', 'Create Course');
+    form.append(grid, btn);
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await api('api/courses', {
+          method: 'POST',
+          body: JSON.stringify({ course_code: code.value.trim(), course_name: name.value.trim(), schedule_text: sched.value.trim() || 'Mon / Wed · 10:00', room: room.value.trim() || 'Room 101', teacher_id: Number(tSel.value) }),
+        });
+        renderCourses(root);
+      } catch (err) {
+        feedback.className = 'error-box'; feedback.textContent = err.message;
+      }
+    };
+    root.append(feedback, form);
+  }
+  const { courses } = await api('api/courses');
   const panel = el('div', 'panel');
   const table = el('table');
   const htr = el('tr');
@@ -1287,7 +1267,7 @@ async function renderCourses(root) {
     if (currentUser.role === 'admin') {
       const td = el('td');
       const del = el('button', 'btn-danger', 'Delete');
-      del.onclick = async () => { await api('/api/courses?id=' + c.id, { method: 'DELETE' }); renderCourses(root); };
+      del.onclick = async () => { await api('api/courses?id=' + c.id, { method: 'DELETE' }); renderCourses(root); };
       td.appendChild(del); tr.appendChild(td);
     }
     tbody.appendChild(tr);
@@ -1308,8 +1288,7 @@ async function renderLeaves(root) {
     const reason = el('input'); reason.placeholder = 'Reason for leave...'; reason.required = true;
     const grid = el('div', 'form-grid'); grid.append(cSel, sDate, eDate, reason);
     const submit = el('button', 'btn-primary', 'Submit Request');
-    const status = el('p', 'muted');
-    form.append(grid, submit, status);
+    form.append(grid, submit);
     form.onsubmit = async (e) => {
       e.preventDefault();
       await api('/api/leaves', { method: 'POST', body: JSON.stringify({ course_id: Number(cSel.value), start_date: sDate.value, end_date: eDate.value, reason: reason.value }) });
@@ -1348,6 +1327,7 @@ async function renderLeaves(root) {
 
 async function renderUsers(root) {
   root.replaceChildren();
+  const feedback = el('div');
   const form = el('form', 'panel');
   form.appendChild(el('h3', '', 'Create User Account'));
   const name = el('input'); name.placeholder = 'Full Name'; name.required = true;
@@ -1360,10 +1340,17 @@ async function renderUsers(root) {
   form.append(grid, btn);
   form.onsubmit = async (e) => {
     e.preventDefault();
-    await api('/api/users', { method: 'POST', body: JSON.stringify({ name: name.value, email: email.value, password: pass.value, role: role.value, roll_number: roll.value }) });
-    renderUsers(root);
+    try {
+      await api('/api/users', { method: 'POST', body: JSON.stringify({ name: name.value, email: email.value, password: pass.value, role: role.value, roll_number: roll.value }) });
+      renderUsers(root);
+    } catch (err) {
+      feedback.className = 'error-box'; feedback.textContent = err.message;
+    }
   };
-  root.appendChild(form);
+  root.append(feedback, form);
+
+  const editHost = el('div');
+  root.appendChild(editHost);
 
   const { users } = await api('/api/users');
   const panel = el('div', 'panel');
@@ -1377,33 +1364,45 @@ async function renderUsers(root) {
     tr.append(el('td', '', u.name), el('td', '', u.email), el('td', '', u.role.toUpperCase()), el('td', '', u.roll_number || '-'));
     const td = el('td', 'row-actions');
     const editBtn = el('button', 'btn-secondary', 'Edit');
-    editBtn.onclick = async () => {
-      const nextName = prompt('Update full name for ' + u.email + ':', u.name);
-      if (nextName === null) return;
-      const nextPwd = prompt('New password (leave blank to keep current):', '');
-      const payload = { id: Number(u.id), name: nextName.trim() };
-      if (nextPwd && nextPwd.trim().length >= 4) payload.password = nextPwd.trim();
-      try {
-        await api('/api/users', { method: 'PATCH', body: JSON.stringify(payload) });
-        renderUsers(root);
-      } catch (err) {
-        alert(err.message);
-      }
+    editBtn.onclick = () => {
+      const eForm = el('form', 'panel');
+      eForm.appendChild(el('h3', '', 'Edit ' + u.email));
+      const eName = el('input'); eName.value = u.name; eName.required = true;
+      const ePwd = el('input'); ePwd.type = 'password'; ePwd.placeholder = 'New password (optional)';
+      const save = el('button', 'btn-primary', 'Save');
+      const cancel = el('button', 'btn-secondary', 'Cancel'); cancel.type = 'button';
+      cancel.onclick = () => editHost.replaceChildren();
+      const row = el('div', 'form-grid'); row.append(eName, ePwd);
+      const actions = el('div', 'row-actions'); actions.append(save, cancel);
+      eForm.append(row, actions);
+      eForm.onsubmit = async (ev) => {
+        ev.preventDefault();
+        try {
+          const payload = { id: Number(u.id), name: eName.value.trim() };
+          if (ePwd.value.trim() !== '') payload.password = ePwd.value.trim();
+          await api('api/users', { method: 'PATCH', body: JSON.stringify(payload) });
+          renderUsers(root);
+        } catch (err) {
+          feedback.className = 'error-box'; feedback.textContent = err.message;
+        }
+      };
+      editHost.replaceChildren(eForm);
     };
     td.appendChild(editBtn);
     if (String(u.id) !== String(currentUser.id)) {
       const del = el('button', 'btn-danger', 'Delete');
       del.onclick = async () => {
-        if (!confirm('Delete ' + u.name + '?')) return;
         try {
           await api('/api/users?id=' + u.id, { method: 'DELETE' });
           renderUsers(root);
         } catch (err) {
-          alert(err.message);
+          feedback.className = 'error-box'; feedback.textContent = err.message;
         }
       };
       td.appendChild(del);
-    } else { td.appendChild(el('span', 'muted', 'Current')); }
+    } else {
+      td.appendChild(el('span', 'muted', 'Current'));
+    }
     tr.appendChild(td);
     tbody.appendChild(tr);
   });
@@ -1453,27 +1452,27 @@ api('/api/me').then(({ user }) => showApp(user)).catch(showLogin);
 `;
 
   return [
-    { path: 'README.md', language: 'markdown', description: 'Complete VS Code + Oracle Database XE + PHP OCI8 setup guide', content: readme },
-    { path: 'sql/schema.sql', language: 'sql', description: 'Oracle tables, constraints, indexes, and attendance summary view', content: schemaSql },
-    { path: 'sql/seed.sql', language: 'sql', description: 'Oracle seed data for sanjay@gmail.com, prachi@gmail.com, and aysuh@gmail.com', content: seedSql },
-    { path: 'config/db.php', language: 'php', description: 'Oracle OCI8 connection helper and parameterized query wrappers', content: dbPhp },
+    { path: 'README.md', language: 'markdown', description: 'Complete XAMPP (Apache + MySQL/phpMyAdmin) + VS Code setup guide', content: readme },
+    { path: 'sql/ams.sql', language: 'sql', description: 'XAMPP MySQL/MariaDB database file (ams) with tables, view, and seed data', content: amsSql },
+    { path: 'config/db.php', language: 'php', description: 'PHP PDO MySQL connection helper and prepared statement wrappers', content: dbPhp },
     { path: 'config/auth.php', language: 'php', description: 'Secure PHP session initialization, JSON helpers, and role guards', content: authPhp },
-    { path: 'setup_passwords.php', language: 'php', description: 'CLI script hashing initial passwords with PASSWORD_BCRYPT', content: setupPasswordsPhp },
-    { path: 'public/router.php', language: 'php', description: 'Router for PHP built-in server on localhost:8000', content: routerPhp },
+    { path: 'setup_passwords.php', language: 'php', description: 'CLI script hashing initial passwords with PASSWORD_BCRYPT into MySQL', content: setupPasswordsPhp },
+    { path: 'public/router.php', language: 'php', description: 'Router for PHP built-in localhost server (port 8000)', content: routerPhp },
+    { path: '.htaccess', language: 'apache', description: 'Apache rewrite rules for running directly inside XAMPP htdocs', content: htaccess },
     { path: 'api/login.php', language: 'php', description: 'POST login verifying bcrypt password hashes', content: apiLoginPhp },
     { path: 'api/logout.php', language: 'php', description: 'POST logout destroying server session', content: apiLogoutPhp },
     { path: 'api/me.php', language: 'php', description: 'GET authenticated user profile', content: apiMePhp },
     { path: 'api/password.php', language: 'php', description: 'POST/PATCH self-service password change endpoint', content: apiPasswordPhp },
-    { path: 'api/dashboard.php', language: 'php', description: 'GET role-scoped dashboard summary from Oracle', content: apiDashboardPhp },
-    { path: 'api/attendance.php', language: 'php', description: 'GET date-range ledger & POST bulk MERGE INTO upsert', content: apiAttendancePhp },
+    { path: 'api/dashboard.php', language: 'php', description: 'GET role-scoped dashboard summary from MySQL (ams)', content: apiDashboardPhp },
+    { path: 'api/attendance.php', language: 'php', description: 'GET date-range ledger & POST bulk ON DUPLICATE KEY upsert', content: apiAttendancePhp },
     { path: 'api/export.php', language: 'php', description: 'GET CSV attendance export with formula neutralization', content: apiExportPhp },
-    { path: 'api/courses.php', language: 'php', description: 'GET, POST create, and DELETE courses in Oracle', content: apiCoursesPhp },
-    { path: 'api/users.php', language: 'php', description: 'Admin CRUD & password reset for users in Oracle', content: apiUsersPhp },
+    { path: 'api/courses.php', language: 'php', description: 'GET, POST create, and DELETE courses in MySQL (ams)', content: apiCoursesPhp },
+    { path: 'api/users.php', language: 'php', description: 'Admin CRUD & password reset for users in MySQL (ams)', content: apiUsersPhp },
     { path: 'api/leaves.php', language: 'php', description: 'Leave requests with auto-EXCUSED attendance sync on approval', content: apiLeavesPhp },
     { path: 'public/index.html', language: 'html', description: 'Standalone HTML5 dashboard and login page', content: indexHtml },
     { path: 'public/assets/styles.css', language: 'css', description: 'Clean institutional CSS stylesheet', content: stylesCss },
-    { path: 'public/assets/app.js', language: 'javascript', description: 'Full vanilla JS client with CRUD, leave reviews, CSV & password change', content: appJs },
-    { path: '.env.example', language: 'env', description: 'Environment template for Oracle credentials', content: envExample },
+    { path: 'public/assets/app.js', language: 'javascript', description: 'Full vanilla JS client with inline edit, leave reviews, CSV & password change', content: appJs },
+    { path: '.env.example', language: 'env', description: 'Environment template for XAMPP MySQL credentials', content: envExample },
     { path: '.vscode/tasks.json', language: 'json', description: 'VS Code task to launch PHP server on localhost:8000', content: vscodeTasks },
     { path: '.vscode/launch.json', language: 'json', description: 'VS Code launch config opening http://localhost:8000', content: vscodeLaunch },
   ];

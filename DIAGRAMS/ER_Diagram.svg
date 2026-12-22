@@ -17,7 +17,7 @@
 
   <!-- Header -->
   <text x="56" y="68" font-size="24" font-weight="700" fill="#0F172A">RollCall — Entity Relationship (ER) Diagram</text>
-  <text x="56" y="92" font-size="13" fill="#64748B">Oracle Database Relational Schema (rc_users, rc_courses, rc_enrollments, rc_attendance, rc_leaves)</text>
+  <text x="56" y="92" font-size="13" fill="#64748B">XAMPP MySQL / MariaDB Schema — sql/ams.sql (rc_users, rc_courses, rc_enrollments, rc_attendance, rc_leaves)</text>
   <line x1="56" y1="112" x2="1144" y2="112" stroke="#E4E7EC" stroke-width="1"/>
 
   <!-- Relationship Lines (drawn behind boxes) -->
@@ -64,14 +64,14 @@
     <text x="266" y="23" font-size="10.5" fill="#CBD5E1" text-anchor="end">Table</text>
 
     <g font-size="12" font-family="ui-monospace, monospace">
-      <text x="14" y="59" font-weight="700" fill="#1D4ED8">PK</text><text x="42" y="59" fill="#0F172A">id</text><text x="266" y="59" fill="#64748B" text-anchor="end">NUMBER (ID)</text>
-      <text x="42" y="81" fill="#0F172A">full_name</text><text x="266" y="81" fill="#64748B" text-anchor="end">VARCHAR2(120)</text>
-      <text x="14" y="103" font-weight="700" fill="#B45309">UK</text><text x="42" y="103" fill="#0F172A">email</text><text x="266" y="103" fill="#64748B" text-anchor="end">VARCHAR2(180)</text>
-      <text x="42" y="125" fill="#0F172A">password_hash</text><text x="266" y="125" fill="#64748B" text-anchor="end">VARCHAR2(255)</text>
-      <text x="42" y="147" fill="#0F172A">role</text><text x="266" y="147" fill="#64748B" text-anchor="end">ADMIN|TEACHER|STU</text>
-      <text x="42" y="169" fill="#0F172A">department</text><text x="266" y="169" fill="#64748B" text-anchor="end">VARCHAR2(100)</text>
-      <text x="42" y="191" fill="#0F172A">roll_number</text><text x="266" y="191" fill="#64748B" text-anchor="end">VARCHAR2(40)</text>
-      <text x="42" y="213" fill="#0F172A">semester</text><text x="266" y="213" fill="#64748B" text-anchor="end">VARCHAR2(40)</text>
+      <text x="14" y="59" font-weight="700" fill="#1D4ED8">PK</text><text x="42" y="59" fill="#0F172A">id</text><text x="266" y="59" fill="#64748B" text-anchor="end">INT UNSIGNED AI</text>
+      <text x="42" y="81" fill="#0F172A">full_name</text><text x="266" y="81" fill="#64748B" text-anchor="end">VARCHAR(120)</text>
+      <text x="14" y="103" font-weight="700" fill="#B45309">UK</text><text x="42" y="103" fill="#0F172A">email</text><text x="266" y="103" fill="#64748B" text-anchor="end">VARCHAR(180)</text>
+      <text x="42" y="125" fill="#0F172A">password_hash</text><text x="266" y="125" fill="#64748B" text-anchor="end">VARCHAR(255)</text>
+      <text x="42" y="147" fill="#0F172A">role</text><text x="266" y="147" fill="#64748B" text-anchor="end">ENUM(ADM|TCH|STU)</text>
+      <text x="42" y="169" fill="#0F172A">department</text><text x="266" y="169" fill="#64748B" text-anchor="end">VARCHAR(100)</text>
+      <text x="42" y="191" fill="#0F172A">roll_number</text><text x="266" y="191" fill="#64748B" text-anchor="end">VARCHAR(40)</text>
+      <text x="42" y="213" fill="#0F172A">semester</text><text x="266" y="213" fill="#64748B" text-anchor="end">VARCHAR(40)</text>
       <text x="42" y="235" fill="#0F172A">created_at</text><text x="266" y="235" fill="#64748B" text-anchor="end">TIMESTAMP</text>
     </g>
   </g>
@@ -85,12 +85,12 @@
     <text x="278" y="23" font-size="10.5" fill="#DBEAFE" text-anchor="end">Table</text>
 
     <g font-size="12" font-family="ui-monospace, monospace">
-      <text x="14" y="59" font-weight="700" fill="#1D4ED8">PK</text><text x="42" y="59" fill="#0F172A">id</text><text x="278" y="59" fill="#64748B" text-anchor="end">NUMBER (ID)</text>
-      <text x="14" y="81" font-weight="700" fill="#B45309">UK</text><text x="42" y="81" fill="#0F172A">course_code</text><text x="278" y="81" fill="#64748B" text-anchor="end">VARCHAR2(24)</text>
-      <text x="42" y="103" fill="#0F172A">course_name</text><text x="278" y="103" fill="#64748B" text-anchor="end">VARCHAR2(140)</text>
-      <text x="42" y="125" fill="#0F172A">department</text><text x="278" y="125" fill="#64748B" text-anchor="end">VARCHAR2(100)</text>
-      <text x="42" y="147" fill="#0F172A">semester</text><text x="278" y="147" fill="#64748B" text-anchor="end">VARCHAR2(40)</text>
-      <text x="42" y="169" fill="#0F172A">schedule_text / room</text><text x="278" y="169" fill="#64748B" text-anchor="end">VARCHAR2(80/40)</text>
+      <text x="14" y="59" font-weight="700" fill="#1D4ED8">PK</text><text x="42" y="59" fill="#0F172A">id</text><text x="278" y="59" fill="#64748B" text-anchor="end">INT UNSIGNED AI</text>
+      <text x="14" y="81" font-weight="700" fill="#B45309">UK</text><text x="42" y="81" fill="#0F172A">course_code</text><text x="278" y="81" fill="#64748B" text-anchor="end">VARCHAR(24)</text>
+      <text x="42" y="103" fill="#0F172A">course_name</text><text x="278" y="103" fill="#64748B" text-anchor="end">VARCHAR(140)</text>
+      <text x="42" y="125" fill="#0F172A">department</text><text x="278" y="125" fill="#64748B" text-anchor="end">VARCHAR(100)</text>
+      <text x="42" y="147" fill="#0F172A">semester</text><text x="278" y="147" fill="#64748B" text-anchor="end">VARCHAR(40)</text>
+      <text x="42" y="169" fill="#0F172A">schedule_text / room</text><text x="278" y="169" fill="#64748B" text-anchor="end">VARCHAR(80/40)</text>
       <text x="14" y="191" font-weight="700" fill="#15803D">FK</text><text x="42" y="191" fill="#0F172A">teacher_id</text><text x="278" y="191" fill="#64748B" text-anchor="end">-> RC_USERS.id</text>
     </g>
   </g>
@@ -119,12 +119,12 @@
     <text x="322" y="23" font-size="10.5" fill="#DCFCE7" text-anchor="end">Unique (course,student,date)</text>
 
     <g font-size="12" font-family="ui-monospace, monospace">
-      <text x="14" y="59" font-weight="700" fill="#1D4ED8">PK</text><text x="48" y="59" fill="#0F172A">id</text><text x="322" y="59" fill="#64748B" text-anchor="end">NUMBER (ID)</text>
+      <text x="14" y="59" font-weight="700" fill="#1D4ED8">PK</text><text x="48" y="59" fill="#0F172A">id</text><text x="322" y="59" fill="#64748B" text-anchor="end">INT UNSIGNED AI</text>
       <text x="14" y="81" font-weight="700" fill="#15803D">FK,UK</text><text x="62" y="81" fill="#0F172A">course_id</text><text x="322" y="81" fill="#64748B" text-anchor="end">-> RC_COURSES.id</text>
       <text x="14" y="103" font-weight="700" fill="#15803D">FK,UK</text><text x="62" y="103" fill="#0F172A">student_id</text><text x="322" y="103" fill="#64748B" text-anchor="end">-> RC_USERS.id</text>
       <text x="14" y="125" font-weight="700" fill="#B45309">UK</text><text x="48" y="125" fill="#0F172A">att_date</text><text x="322" y="125" fill="#64748B" text-anchor="end">DATE</text>
-      <text x="48" y="147" fill="#0F172A">status</text><text x="322" y="147" fill="#64748B" text-anchor="end">PRESENT|ABSENT|LATE|EXC</text>
-      <text x="48" y="169" fill="#0F172A">remarks</text><text x="322" y="169" fill="#64748B" text-anchor="end">VARCHAR2(240)</text>
+      <text x="48" y="147" fill="#0F172A">status</text><text x="322" y="147" fill="#64748B" text-anchor="end">ENUM(P|A|L|EXC)</text>
+      <text x="48" y="169" fill="#0F172A">remarks</text><text x="322" y="169" fill="#64748B" text-anchor="end">VARCHAR(240)</text>
       <text x="14" y="191" font-weight="700" fill="#15803D">FK</text><text x="48" y="191" fill="#0F172A">marked_by</text><text x="322" y="191" fill="#64748B" text-anchor="end">-> RC_USERS.id</text>
       <text x="48" y="211" fill="#0F172A">updated_at</text><text x="322" y="211" fill="#64748B" text-anchor="end">TIMESTAMP</text>
     </g>
@@ -139,14 +139,14 @@
     <text x="332" y="23" font-size="10.5" fill="#FEF3C7" text-anchor="end">Auto-syncs EXCUSED</text>
 
     <g font-size="12" font-family="ui-monospace, monospace">
-      <text x="14" y="59" font-weight="700" fill="#1D4ED8">PK</text><text x="48" y="59" fill="#0F172A">id</text><text x="332" y="59" fill="#64748B" text-anchor="end">NUMBER (ID)</text>
+      <text x="14" y="59" font-weight="700" fill="#1D4ED8">PK</text><text x="48" y="59" fill="#0F172A">id</text><text x="332" y="59" fill="#64748B" text-anchor="end">INT UNSIGNED AI</text>
       <text x="14" y="81" font-weight="700" fill="#15803D">FK</text><text x="48" y="81" fill="#0F172A">student_id</text><text x="332" y="81" fill="#64748B" text-anchor="end">-> RC_USERS.id</text>
       <text x="14" y="103" font-weight="700" fill="#15803D">FK</text><text x="48" y="103" fill="#0F172A">course_id</text><text x="332" y="103" fill="#64748B" text-anchor="end">-> RC_COURSES.id</text>
       <text x="48" y="125" fill="#0F172A">start_date / end_date</text><text x="332" y="125" fill="#64748B" text-anchor="end">DATE / DATE</text>
-      <text x="48" y="147" fill="#0F172A">reason</text><text x="332" y="147" fill="#64748B" text-anchor="end">VARCHAR2(500)</text>
-      <text x="48" y="169" fill="#0F172A">status</text><text x="332" y="169" fill="#64748B" text-anchor="end">PENDING|APPROVED|REJ</text>
+      <text x="48" y="147" fill="#0F172A">reason</text><text x="332" y="147" fill="#64748B" text-anchor="end">VARCHAR(500)</text>
+      <text x="48" y="169" fill="#0F172A">status</text><text x="332" y="169" fill="#64748B" text-anchor="end">ENUM(PEND|APPR|REJ)</text>
       <text x="14" y="191" font-weight="700" fill="#15803D">FK</text><text x="48" y="191" fill="#0F172A">reviewed_by</text><text x="332" y="191" fill="#64748B" text-anchor="end">-> RC_USERS.id</text>
-      <text x="48" y="211" fill="#0F172A">review_note</text><text x="332" y="211" fill="#64748B" text-anchor="end">VARCHAR2(240)</text>
+      <text x="48" y="211" fill="#0F172A">review_note</text><text x="332" y="211" fill="#64748B" text-anchor="end">VARCHAR(240)</text>
     </g>
   </g>
 

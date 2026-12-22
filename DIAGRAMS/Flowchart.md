@@ -14,7 +14,7 @@ flowchart TD
 
     F --> F1[CRUD Users, Reset Passwords & Courses]
     F --> F2[Manage Student Enrollments]
-    F --> F3[Campus Reports, CSV & Oracle PHP Kit]
+    F --> F3[Campus Reports, CSV & XAMPP PHP Kit]
 
     G --> G1[Take / Update Daily Roll Call]
     G --> G2[Approve or Reject Leave Requests]
@@ -23,6 +23,6 @@ flowchart TD
     H --> H1[View Attendance Rate, Calendar & 75% Alerts]
     H --> H2[Submit Leave Request]
 
-    F1 & F2 & F3 & G1 & G3 & H1 & H2 --> DB[(Oracle Database / JSON Store)]
+    F1 & F2 & F3 & G1 & G3 & H1 & H2 --> DB[(XAMPP MySQL ams.sql / JSON Store)]
     DB --> END([Sign Out / Destroy Session])
 ```

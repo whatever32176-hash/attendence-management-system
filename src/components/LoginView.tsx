@@ -12,7 +12,7 @@ const DEMO_ACCOUNTS = [
     label: 'Administrator',
     email: 'sanjay@gmail.com',
     password: 'sanjay',
-    note: 'Full control · Users, courses, reports, Oracle kit',
+    note: 'Full control · Users, courses, reports, XAMPP kit',
   },
   {
     label: 'Teacher',
@@ -89,12 +89,12 @@ export function LoginView({ onSuccess }: LoginViewProps) {
             Accurate attendance tracking across every classroom and semester.
           </h1>
           <p className="text-sm text-white/80 leading-relaxed max-w-xl">
-            Dedicated dashboards for administrators, teachers, and students, paired with a complete downloadable HTML, JavaScript, PHP, and Oracle Database project ready for VS Code localhost.
+            Dedicated dashboards for administrators, teachers, and students, paired with a complete downloadable HTML, JavaScript, PHP, and XAMPP MySQL (ams.sql) project ready for phpMyAdmin and VS Code.
           </p>
           <div className="mt-8 pt-6 border-t border-white/20 flex items-center gap-6 text-xs text-white/75 font-mono tabular-nums">
             <span>3 Roles</span>
             <span aria-hidden="true">·</span>
-            <span>Oracle SQL + PHP OCI8</span>
+            <span>XAMPP MySQL · ams.sql</span>
             <span aria-hidden="true">·</span>
             <span>75% Eligibility Tracking</span>
           </div>

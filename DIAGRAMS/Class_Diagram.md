@@ -75,8 +75,9 @@ classDiagram
         +approveAndMarkExcused()
     }
 
-    class OracleDatabase {
+    class MySQLDatabase {
         -string dsn
+        -PDO connection
         +connect()
         +queryAll(sql, params)
         +exec(sql, params)
@@ -91,6 +92,6 @@ classDiagram
     Course "1" --> "*" AttendanceRecord : tracks
     Student "1" --> "*" LeaveRequest : submits
     LeaveRequest ..> AttendanceRecord : auto-marks EXCUSED on approve
-    OracleDatabase <-- Course : persists
-    OracleDatabase <-- AttendanceRecord : persists
+    MySQLDatabase <-- Course : persists
+    MySQLDatabase <-- AttendanceRecord : persists
 ```

@@ -9,16 +9,16 @@ interface OracleKitViewProps {
 
 const SETUP_STEPS = [
   {
-    step: '01. Run Oracle SQL scripts',
-    detail: 'Execute sql/schema.sql and sql/seed.sql in SQL*Plus or Oracle SQL Developer on your local XEPDB1 / FREEPDB1 instance.',
+    step: '01. Import ams.sql in phpMyAdmin',
+    detail: 'Start Apache and MySQL in the XAMPP Control Panel, open http://localhost/phpmyadmin, and import sql/ams.sql to create the ams database.',
   },
   {
     step: '02. Configure .env & hash passwords',
-    detail: 'Copy .env.example to .env with your Oracle credentials, then run php setup_passwords.php once in the VS Code terminal.',
+    detail: 'Copy .env.example to .env (defaults match XAMPP root with empty password), then run php setup_passwords.php once in the VS Code terminal.',
   },
   {
-    step: '03. Launch localhost in VS Code',
-    detail: 'Run php -S localhost:8000 -t public public/router.php (or press Ctrl+Shift+B using the included .vscode/tasks.json).',
+    step: '03. Open in browser',
+    detail: 'Place the folder in C:\\xampp\\htdocs\\rollcall and visit http://localhost/rollcall/public/ — or run php -S localhost:8000 -t public public/router.php in VS Code.',
   },
 ];
 
@@ -32,7 +32,7 @@ export function OracleKitView({ onNotify }: OracleKitViewProps) {
 
   useEffect(() => {
     setLoading(true);
-    apiRequest<{ files: ExportFileEntry[] }>('/api/export/php-oracle/files')
+    apiRequest<{ files: ExportFileEntry[] }>('/api/export/xampp-mysql/files')
       .then((data) => {
         setFiles(data.files);
         if (data.files.length > 0) {
@@ -61,8 +61,8 @@ export function OracleKitView({ onNotify }: OracleKitViewProps) {
     setDownloading(true);
     setError('');
     try {
-      await downloadAuthenticatedFile('/api/export/php-oracle.zip', 'rollcall-oracle-php.zip');
-      onNotify('Downloaded rollcall-oracle-php.zip for VS Code localhost.');
+      await downloadAuthenticatedFile('/api/export/xampp-mysql.zip', 'rollcall-xampp-ams.zip');
+      onNotify('Downloaded rollcall-xampp-ams.zip for XAMPP and VS Code.');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Download failed.');
     } finally {
@@ -76,10 +76,10 @@ export function OracleKitView({ onNotify }: OracleKitViewProps) {
       <div className="bg-white border border-[#E4E7EC] rounded-lg p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="max-w-2xl">
           <h3 className="text-lg font-semibold text-[#0F172A]">
-            HTML, JavaScript, PHP &amp; Oracle Database project
+            HTML, JavaScript, PHP &amp; XAMPP MySQL (ams.sql)
           </h3>
           <p className="text-sm text-[#64748B] mt-1 leading-relaxed">
-            Ready-to-run localhost package configured for VS Code with Oracle Database (<span className="font-mono text-xs text-[#0F172A]">oci8</span>), parameterized <span className="font-mono text-xs text-[#0F172A]">oci_bind_by_name</span> queries, bcrypt hashing, full CRUD, CSV export, auto-excused leaves, bundled <span className="font-mono text-xs text-[#0F172A]">DIAGRAMS/</span> folder, and seeded accounts for <span className="font-mono text-xs text-[#0F172A]">sanjay@gmail.com</span>, <span className="font-mono text-xs text-[#0F172A]">prachi@gmail.com</span>, and <span className="font-mono text-xs text-[#0F172A]">aysuh@gmail.com</span>.
+            Ready-to-run localhost package configured for XAMPP (Apache + MySQL/MariaDB + phpMyAdmin) and VS Code, using parameterized PHP <span className="font-mono text-xs text-[#0F172A]">PDO</span> queries, bcrypt hashing, full CRUD, CSV export, auto-excused leaves, bundled <span className="font-mono text-xs text-[#0F172A]">DIAGRAMS/</span> folder, and seeded accounts for <span className="font-mono text-xs text-[#0F172A]">sanjay@gmail.com</span>, <span className="font-mono text-xs text-[#0F172A]">prachi@gmail.com</span>, and <span className="font-mono text-xs text-[#0F172A]">aysuh@gmail.com</span>.
           </p>
         </div>
         <button
